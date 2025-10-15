@@ -45,13 +45,13 @@ export function CompanyLogos() {
   }, [])
 
   return (
-    <section className="py-16 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
+    <section className="py-10 bg-white overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
-          <p className="text-[var(--text-600)] text-base md:text-lg font-medium mb-2">
+          <p className="text-[var(--text-600)] text-xs md:text-lg font-medium mb-2">
             Trabajamos con las principales aseguradoras del país
           </p>
-          <div className="w-20 h-1 bg-[var(--brand-900)] mx-auto rounded-full" />
+          <div className="w-12 h-1 bg-[var(--brand-900)] mx-auto rounded-full" />
         </div>
 
         <div ref={scrollRef} className="flex gap-8 overflow-x-hidden" style={{ scrollBehavior: "auto" }}>
@@ -59,7 +59,7 @@ export function CompanyLogos() {
           {[...companies, ...companies].map((company, index) => (
             <div
               key={index}
-              className="flex-shrink-0 w-40 h-24 bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center border border-gray-100 hover:border-[var(--brand-300)] group"
+              className="flex-shrink-0 w-40 h-24 rounded-xl transition-all duration-300 flex items-center justify-center border-none hover:border-[var(--brand-300)] group"
             >
               <div className="text-[var(--text-700)] font-semibold text-sm text-center px-4 group-hover:text-[var(--brand-900)] transition-colors">
                 {company}

@@ -27,7 +27,7 @@ export function Footer() {
                 contacto@salvis.com
               </a>
               <a
-                href="https://wa.me/54XXXXXXXXXX"
+                href="https://wa.me/5491122464001"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-white/80 hover:text-white transition-colors"

@@ -107,7 +107,7 @@ export function HeroVariantB() {
               className="w-full sm:w-auto border-2 border-white text-white hover:bg-white hover:text-[var(--brand-900)] font-semibold h-[44px] px-8 bg-white/5 backdrop-blur-sm transition-all hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <a
-                href="https://wa.me/54XXXXXXXXXX?text=Hola,%20quiero%20cotizar%20mi%20seguro"
+                href="https://wa.me/5491122464001?text=Hola,%20quiero%20cotizar%20mi%20seguro"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleWhatsAppClick}

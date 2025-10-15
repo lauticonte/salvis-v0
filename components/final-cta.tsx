@@ -9,7 +9,7 @@ export function FinalCTA() {
   }
 
   return (
-    <section className="py-20 md:py-28 bg-gradient-to-br from-[var(--brand-900)] to-[var(--brand-700)] text-white relative overflow-hidden">
+    <section className="py-20 md:py-28 bg-gradient-to-br from-[var(--brand-900)] to-[var(--brand-900)] text-white relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white rounded-full blur-3xl" />
@@ -39,7 +39,7 @@ export function FinalCTA() {
               className="border-2 border-white text-white hover:bg-white/10 font-semibold text-base md:text-lg h-12 md:h-14 px-8 bg-transparent"
             >
               <a
-                href="https://wa.me/54XXXXXXXXXX?text=Hola,%20quiero%20cotizar%20mi%20seguro%20desde%20la%20web."
+                href="https://wa.me/5491122464001?text=Hola,%20quiero%20cotizar%20mi%20seguro%20desde%20la%20web."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {

@@ -16,7 +16,7 @@ export function WhatsAppButton() {
 
   return (
     <a
-      href="https://wa.me/54XXXXXXXXXX?text=Hola,%20quiero%20cotizar%20mi%20seguro%20desde%20la%20web."
+      href="https://wa.me/5491122464001?text=Hola,%20quiero%20cotizar%20mi%20seguro%20desde%20la%20web."
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}

@@ -108,7 +108,7 @@ export function QuoteForm() {
   }
 
   return (
-    <section id="cotizar" className="py-16 md:py-24 bg-white">
+    <section id="cotizar" className="py-16 md:py-24 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-12">
@@ -120,47 +120,7 @@ export function QuoteForm() {
             </p>
           </div>
 
-          {/* Success Message */}
-          {submitStatus === "success" && (
-            <Alert className="mb-8 border-[var(--success)] bg-[var(--success)]/10">
-              <CheckCircle2 className="h-5 w-5 text-[var(--success)]" />
-              <AlertDescription className="text-[var(--text-900)]">
-                <strong>¡Gracias por tu consulta!</strong> Recibimos tu solicitud correctamente. Nos comunicaremos con
-                vos por WhatsApp en las próximas horas.
-                <div className="flex gap-4 mt-4">
-                  <Button size="sm" asChild className="bg-[var(--success)] hover:bg-[var(--success)]/90">
-                    <a
-                      href="https://wa.me/54XXXXXXXXXX?text=Hola,%20acabo%20de%20completar%20el%20formulario%20de%20cotización."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Seguir en WhatsApp
-                    </a>
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => setSubmitStatus("idle")}>
-                    Volver al inicio
-                  </Button>
-                </div>
-              </AlertDescription>
-            </Alert>
-          )}
 
-          {/* Error Summary */}
-          {Object.keys(errors).length > 0 && (
-            <Alert className="mb-8 border-[var(--danger)] bg-[var(--danger)]/10">
-              <AlertCircle className="h-5 w-5 text-[var(--danger)]" />
-              <AlertDescription className="text-[var(--text-900)]">
-                <strong>Por favor, corregí los siguientes errores:</strong>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                  {Object.values(errors).map((error, index) => (
-                    <li key={index} className="text-sm">
-                      {error}
-                    </li>
-                  ))}
-                </ul>
-              </AlertDescription>
-            </Alert>
-          )}
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -343,6 +303,47 @@ export function QuoteForm() {
               )}
             </Button>
           </form>
+                    {/* Success Message */}
+                    {submitStatus === "success" && (
+            <Alert className="mt-8 border-[var(--success)] bg-[var(--success)]/10">
+              <CheckCircle2 className="h-5 w-5 text-[var(--success)]" />
+              <AlertDescription className="text-[var(--text-900)]">
+                <strong>¡Gracias por tu consulta!</strong> Recibimos tu solicitud correctamente. Nos comunicaremos con
+                vos por WhatsApp en las próximas horas.
+                <div className="flex gap-4 mt-4">
+                  <Button size="sm" variant="outline" onClick={() => setSubmitStatus("idle")}>
+                    Volver al inicio
+                  </Button>
+                  <Button size="sm" asChild className="bg-[var(--success)] hover:bg-[var(--success)]/90">
+                    <a
+                      href="https://wa.me/5491122464001?text=Hola,%20acabo%20de%20completar%20el%20formulario%20de%20cotización."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Seguir en WhatsApp
+                    </a>
+                  </Button>
+                </div>
+              </AlertDescription>
+            </Alert>
+          )}
+
+          {/* Error Summary */}
+          {Object.keys(errors).length > 0 && (
+            <Alert className="mb-8 border-[var(--danger)] bg-[var(--danger)]/10">
+              <AlertCircle className="h-5 w-5 text-[var(--danger)]" />
+              <AlertDescription className="text-[var(--text-900)]">
+                <strong>Por favor, corregí los siguientes errores:</strong>
+                <ul className="list-disc list-inside mt-2 space-y-1">
+                  {Object.values(errors).map((error, index) => (
+                    <li key={index} className="text-sm">
+                      {error}
+                    </li>
+                  ))}
+                </ul>
+              </AlertDescription>
+            </Alert>
+          )}
         </div>
       </div>
     </section>

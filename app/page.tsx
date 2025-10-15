@@ -17,10 +17,10 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroVariantA />
-        <CompanyLogos />
         <Products />
+        <CompanyLogos />
         <HowItWorks />
-        <Testimonials />
+        {/* <Testimonials /> */}
         <FAQ />
         <QuoteForm />
         <FinalCTA />

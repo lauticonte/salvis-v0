@@ -30,7 +30,7 @@ export function HowItWorks() {
   }
 
   return (
-    <section id="como-funciona" className="py-16 md:py-24 bg-[var(--muted)]">
+    <section id="como-funciona" className="py-16 md:py-24 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-[var(--text-900)] mb-4 text-balance">Cómo funciona</h2>
@@ -50,7 +50,7 @@ export function HowItWorks() {
                   )}
 
                   <div className="relative bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col h-full w-full">
-                    <div className="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-[var(--brand-900)] text-white font-bold text-lg flex items-center justify-center shadow-lg">
+                    <div className="absolute -top-4 left-8 w-12 h-12 rounded-full bg-[var(--brand-900)] text-white font-bold text-lg flex items-center justify-center shadow-lg">
                       {step.number}
                     </div>
 

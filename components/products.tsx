@@ -3,8 +3,18 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Car, Home, FileCheck, Building2, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel"
+import { useEffect, useState } from "react"
 
 export function Products() {
+  const [api, setApi] = useState<CarouselApi>()
+  const [current, setCurrent] = useState(0)
+
   const products = [
     {
       icon: Car,
@@ -49,12 +59,68 @@ export function Products() {
     },
   ]
 
+  useEffect(() => {
+    if (!api) return
+
+    setCurrent(api.selectedScrollSnap())
+
+    api.on("select", () => {
+      setCurrent(api.selectedScrollSnap())
+    })
+  }, [api])
+
   const scrollToForm = () => {
     document.getElementById("cotizar")?.scrollIntoView({ behavior: "smooth" })
   }
 
+  const renderProductCard = (product: typeof products[0], index: number) => {
+    const Icon = product.icon
+    return (
+      <Card
+        key={index}
+        className="group border-2 border-gray-200 hover:border-[var(--brand-900)] transition-all duration-300 hover:shadow-2xl overflow-hidden bg-white h-full"
+      >
+        <CardContent className="p-0">
+          {/* Gradient Header */}
+          <div className={`bg-gradient-to-br ${product.color} p-6 relative overflow-hidden`}>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="relative z-10">
+              <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Icon className="h-8 w-8 text-white" strokeWidth={2} />
+              </div>
+              <h3 className="font-bold text-2xl text-white mb-2">{product.title}</h3>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="p-6">
+            <p className="text-[var(--text-600)] leading-relaxed mb-6">{product.description}</p>
+
+            {/* Features */}
+            <ul className="space-y-2 mb-6">
+              {product.features.map((feature, idx) => (
+                <li key={idx} className="flex items-center gap-2 text-sm text-[var(--text-700)]">
+                  <div className={`w-1.5 h-1.5 rounded-full ${product.iconBg}`} />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <Button
+              onClick={scrollToForm}
+              variant="outline"
+              className="w-full border-2 border-[var(--brand-900)] text-[var(--brand-900)] hover:bg-[var(--brand-900)] hover:text-white font-semibold transition-all bg-transparent"
+            >
+              Cotizar ahora
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+
   return (
-    <section id="productos" className="py-20 md:py-28 bg-gradient-to-b from-white via-gray-50 to-white">
+    <section id="productos" className="py-10 md:py-28 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <div className="inline-block mb-4">
@@ -66,56 +132,49 @@ export function Products() {
             Coberturas para cada necesidad
           </h2>
           <p className="text-lg md:text-xl text-[var(--text-600)] max-w-3xl mx-auto text-pretty leading-relaxed">
-            Más de 10 años conectando personas y empresas con las mejores soluciones de seguros
+            Más de 10 años conectando personas y empresas con soluciones a medida.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {products.map((product, index) => {
-            const Icon = product.icon
-            return (
-              <Card
-                key={index}
-                className="group border-2 border-gray-200 hover:border-[var(--brand-900)] transition-all duration-300 hover:shadow-2xl overflow-hidden bg-white"
-              >
-                <CardContent className="p-0">
-                  {/* Gradient Header */}
-                  <div className={`bg-gradient-to-br ${product.color} p-6 relative overflow-hidden`}>
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-                    <div className="relative z-10">
-                      <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                        <Icon className="h-8 w-8 text-white" strokeWidth={2} />
-                      </div>
-                      <h3 className="font-bold text-2xl text-white mb-2">{product.title}</h3>
-                    </div>
-                  </div>
+        {/* Mobile Carousel */}
+        <div className="lg:hidden mb-12">
+          <Carousel
+            setApi={setApi}
+            opts={{
+              align: "center",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-2 md:-ml-4">
+              {products.map((product, index) => (
+                <CarouselItem key={index} className="pl-2 md:pl-4 md:basis-1/2">
+                  {renderProductCard(product, index)}
+                </CarouselItem>
+              ))}
+            </CarouselContent>
 
-                  {/* Content */}
-                  <div className="p-6">
-                    <p className="text-[var(--text-600)] leading-relaxed mb-6">{product.description}</p>
+            {/* Dots Indicators */}
+            <div className="flex justify-center gap-2 mt-6">
+              {products.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => api?.scrollTo(index)}
+                  className={`transition-all rounded-full ${
+                    current === index
+                      ? "w-8 h-2 bg-[var(--brand-900)]"
+                      : "w-2 h-2 bg-gray-300 hover:bg-gray-400"
+                  }`}
+                  aria-label={`Ir al producto ${index + 1}`}
+                />
+              ))}
+            </div>
+          </Carousel>
+        </div>
 
-                    {/* Features */}
-                    <ul className="space-y-2 mb-6">
-                      {product.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center gap-2 text-sm text-[var(--text-700)]">
-                          <div className={`w-1.5 h-1.5 rounded-full ${product.iconBg}`} />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <Button
-                      onClick={scrollToForm}
-                      variant="outline"
-                      className="w-full border-2 border-[var(--brand-900)] text-[var(--brand-900)] hover:bg-[var(--brand-900)] hover:text-white font-semibold transition-all bg-transparent"
-                    >
-                      Cotizar ahora
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            )
-          })}
+        {/* Desktop Grid */}
+        <div className="hidden lg:grid lg:grid-cols-3 gap-8 mb-12">
+          {products.map((product, index) => renderProductCard(product, index))}
         </div>
 
         {/* Bottom CTA */}
