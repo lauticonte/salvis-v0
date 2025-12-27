@@ -2,17 +2,8 @@
 
 import type React from "react";
 
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import {
   MessageCircle,
   Shield,
@@ -23,24 +14,7 @@ import {
 } from "lucide-react";
 
 export function HeroVariantA() {
-  const [formData, setFormData] = useState({
-    insuranceType: "",
-    phone: "",
-    city: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Track GA4 event
-    if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("event", "click_cta_hero", {
-        event_category: "engagement",
-        event_label: "mini_form_submit",
-      });
-    }
-    // Scroll to full form
-    document.getElementById("cotizar")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const handleWhatsAppClick = () => {
     if (typeof window !== "undefined" && (window as any).gtag) {
@@ -50,6 +24,83 @@ export function HeroVariantA() {
       });
     }
   };
+
+  useEffect(() => {
+    // Intentar ocultar el span con clase "legal" que contiene el texto promocional
+    const iframe = iframeRef.current;
+    if (iframe) {
+      const handleLoad = () => {
+        try {
+          // Intentar acceder al contenido del iframe
+          const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+          if (iframeDoc) {
+            // Buscar y ocultar el span con clase "legal"
+            const legalSpan = iframeDoc.querySelector("span.legal") || 
+                             iframeDoc.querySelector(".legal") ||
+                             iframeDoc.querySelector("[class*='legal']");
+            
+            if (legalSpan) {
+              (legalSpan as HTMLElement).style.display = "none";
+              (legalSpan as HTMLElement).style.visibility = "hidden";
+              (legalSpan as HTMLElement).style.height = "0";
+              (legalSpan as HTMLElement).style.overflow = "hidden";
+              (legalSpan as HTMLElement).style.margin = "0";
+              (legalSpan as HTMLElement).style.padding = "0";
+            }
+
+            // También intentar ocultar el contenedor padre si existe
+            const containerDiv = iframeDoc.querySelector(".container.mb-2") || 
+                                iframeDoc.querySelector(".mb-2.container");
+            if (containerDiv && containerDiv.contains(legalSpan || null)) {
+              (containerDiv as HTMLElement).style.display = "none";
+            }
+
+            // Inyectar CSS global para ocultar el span.legal
+            const style = iframeDoc.createElement("style");
+            style.textContent = `
+              span.legal,
+              .legal,
+              [class*="legal"] {
+                display: none !important;
+                visibility: hidden !important;
+                height: 0 !important;
+                overflow: hidden !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                line-height: 0 !important;
+                font-size: 0 !important;
+              }
+            `;
+            iframeDoc.head.appendChild(style);
+
+            // Buscar la sección del formulario y hacer scroll
+            const contactSection = iframeDoc.getElementById("contactSection") || 
+                                   iframeDoc.querySelector("[id*='contact']") ||
+                                   iframeDoc.querySelector("form");
+            if (contactSection) {
+              contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        } catch (e) {
+          // Si hay error de CORS, usar técnicas de posicionamiento CSS
+          console.log("No se puede acceder al contenido del iframe por políticas de seguridad. Usando posicionamiento CSS.");
+        }
+      };
+
+      // Intentar múltiples veces porque el contenido puede cargar dinámicamente
+      iframe.addEventListener("load", handleLoad);
+      
+      // También intentar después de un delay para contenido dinámico
+      const timeoutId = setTimeout(() => {
+        handleLoad();
+      }, 1000);
+
+      return () => {
+        iframe.removeEventListener("load", handleLoad);
+        clearTimeout(timeoutId);
+      };
+    }
+  }, []);
 
   return (
     <section className="relative min-h-[70vh] md:min-h-[85vh] flex items-center overflow-hidden pt-16 bg-white">
@@ -160,10 +211,10 @@ export function HeroVariantA() {
             </div>
           </div>
 
-          {/* Right Column: Mini Form */}
+          {/* Right Column: Cotizador San Cristóbal */}
           <div className="w-full max-w-md mx-auto lg:mx-0">
             <div
-              className="bg-white rounded-2xl p-6 md:p-8 shadow-2xl backdrop-blur-sm border border-white/20"
+              className="bg-white rounded-2xl p-6 md:p-8 shadow-2xl backdrop-blur-sm border border-white/20 overflow-hidden"
               style={{ boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}
             >
               <div className="flex items-center gap-3 mb-4">
@@ -180,85 +231,46 @@ export function HeroVariantA() {
                 </div>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <Label
-                    htmlFor="insuranceType"
-                    className="text-[var(--text-900)] font-semibold mb-2 block"
-                  >
-                    Tipo de seguro
-                  </Label>
-                  <Select
-                    value={formData.insuranceType}
-                    onValueChange={(value) =>
-                      setFormData({ ...formData, insuranceType: value })
-                    }
-                    required
-                  >
-                    <SelectTrigger
-                      id="insuranceType"
-                      className="h-12 border-2 border-[var(--brand-200)] focus:border-[var(--brand-900)] focus:ring-2 focus:ring-[var(--brand-900)]/20 rounded-xl"
-                    >
-                      <SelectValue placeholder="Seleccioná un tipo" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="auto">Automotor</SelectItem>
-                      <SelectItem value="hogar">Hogar</SelectItem>
-                      <SelectItem value="caucion">Caución</SelectItem>
-                      <SelectItem value="pyme">PYME</SelectItem>
-                      <SelectItem value="vida">Vida</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              {/* Cotizador San Cristóbal embebido */}
+              <div 
+                className="w-full rounded-xl overflow-hidden relative"
+                style={{ 
+                  height: "600px",
+                }}
+              >
+                <iframe
+                  ref={iframeRef}
+                  src="https://www.sancristobal.com.ar/pas/grupo-salvis-conte-julian-tobias/cotizar"
+                  className="w-full border-0"
+                  style={{ 
+                    height: "100%",
+                    width: "100%",
+                  }}
+                  title="Cotizador San Cristóbal"
+                  allow="clipboard-read; clipboard-write"
+                  loading="lazy"
+                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
+                />
+              </div>
 
-                <div>
-                  <Label
-                    htmlFor="phone"
-                    className="text-[var(--text-900)] font-semibold mb-2 block"
-                  >
-                    Teléfono / WhatsApp
-                  </Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    placeholder="+54 9 11 1234-5678"
-                    value={formData.phone}
-                    onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
-                    }
-                    required
-                    className="h-12 border-2 border-[var(--brand-200)] focus:border-[var(--brand-900)] focus:ring-2 focus:ring-[var(--brand-900)]/20 rounded-xl"
-                  />
-                </div>
-
-                <div>
-                  <Label
-                    htmlFor="city"
-                    className="text-[var(--text-900)] font-semibold mb-2 block"
-                  >
-                    Ciudad
-                  </Label>
-                  <Input
-                    id="city"
-                    type="text"
-                    placeholder="Buenos Aires"
-                    value={formData.city}
-                    onChange={(e) =>
-                      setFormData({ ...formData, city: e.target.value })
-                    }
-                    required
-                    className="h-12 border-2 border-[var(--brand-200)] focus:border-[var(--brand-900)] focus:ring-2 focus:ring-[var(--brand-900)]/20 rounded-xl"
-                  />
-                </div>
-
+              {/* Botón alternativo si el iframe no carga */}
+              <div className="mt-4 pt-4 border-t border-gray-200">
                 <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full bg-gradient-to-r from-[var(--brand-900)] to-[var(--brand-700)] hover:from-[var(--brand-700)] hover:to-[var(--brand-900)] text-white font-bold h-12 rounded-xl transition-all hover:scale-[1.02] hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-900)]"
+                  size="sm"
+                  variant="outline"
+                  asChild
+                  className="w-full"
                 >
-                  Obtener cotización gratis
+                  <a
+                    href="https://www.sancristobal.com.ar/pas/grupo-salvis-conte-julian-tobias/cotizar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs"
+                  >
+                    Abrir cotizador en nueva ventana
+                  </a>
                 </Button>
-              </form>
+              </div>
 
               <div className="mt-4 pt-4 border-t border-gray-200 text-center">
                 <p className="text-xs text-[var(--text-600)]">

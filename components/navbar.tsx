@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X, Phone, ChevronRight, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, ChevronRight, MessageCircle, Gift } from "lucide-react";
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -32,8 +32,6 @@ export function Navbar() {
   const navLinks = [
     { href: "#cotizar", label: "Cotizar" },
     { href: "#coberturas", label: "Coberturas" },
-    { href: "#como-funciona", label: "Cómo funciona" },
-    { href: "#opiniones", label: "Opiniones" },
   ];
 
   return (
@@ -86,6 +84,16 @@ export function Navbar() {
                     {link.label}
                   </Link>
                 ))}
+                
+                {/* Benefits Link - Public page */}
+                <Link
+                  href="/beneficios"
+                  className="flex items-center gap-2 text-white/90 hover:text-white font-medium transition-colors"
+                >
+                  <Gift className="h-4 w-4" />
+                  <span>Beneficios</span>
+                </Link>
+
                 <a
                   href="https://wa.me/5491122464001?text=Hola,%20quiero%20cotizar%20mi%20seguro%20desde%20la%20web."
                   target="_blank"
@@ -125,7 +133,7 @@ export function Navbar() {
             <div className="bg-gradient-to-br from-[#002840] via-[#003552] to-[#004264] h-full overflow-auto shadow-2xl">
               <div className="px-6 py-8">
                 {/* Navigation Links */}
-                <nav className="space-y-1 mb-8">
+                <nav className="space-y-1 mb-4">
                   {navLinks.map((link, index) => (
                     <Link
                       key={link.href}
@@ -141,6 +149,19 @@ export function Navbar() {
                     </Link>
                   ))}
                 </nav>
+
+                {/* Benefits Link */}
+                <Link
+                  href="/beneficios"
+                  onClick={handleCloseMenu}
+                  className="flex items-center justify-between group py-4 px-4 text-white bg-gradient-to-r from-cyan-500/20 to-teal-500/20 hover:from-cyan-500/30 hover:to-teal-500/30 rounded-xl transition-all mb-6"
+                >
+                  <div className="flex items-center gap-3">
+                    <Gift className="h-5 w-5 text-cyan-300" />
+                    <span className="text-lg font-semibold">Beneficios</span>
+                  </div>
+                  <ChevronRight className="h-5 w-5 text-cyan-300" />
+                </Link>
 
                 {/* Divider */}
                 <div className="h-px bg-white/10 mb-6"></div>

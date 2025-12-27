@@ -19,7 +19,7 @@ export default function Home() {
         <HeroVariantA />
         <Products />
         <CompanyLogos />
-        <HowItWorks />
+        {/* <HowItWorks /> */}
         {/* <Testimonials /> */}
         <FAQ />
         <QuoteForm />

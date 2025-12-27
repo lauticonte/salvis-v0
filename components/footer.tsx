@@ -49,12 +49,12 @@ export function Footer() {
               <Link href="#coberturas" className="block text-white/80 hover:text-white transition-colors">
                 Coberturas
               </Link>
-              <Link href="#como-funciona" className="block text-white/80 hover:text-white transition-colors">
+              {/* <Link href="#como-funciona" className="block text-white/80 hover:text-white transition-colors">
                 Cómo funciona
-              </Link>
-              <Link href="#opiniones" className="block text-white/80 hover:text-white transition-colors">
+              </Link> */}
+              {/* <Link href="#opiniones" className="block text-white/80 hover:text-white transition-colors">
                 Opiniones
-              </Link>
+              </Link> */}
               <Link href="#cotizar" className="block text-white/80 hover:text-white transition-colors">
                 Cotizar
               </Link>
