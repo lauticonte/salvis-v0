@@ -28,20 +28,34 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
 
     try {
       if (mode === "login") {
-        const { data: authData, error } = await supabase.auth.signInWithPassword({
+        const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
           email,
           password,
         });
 
-        if (error) throw error;
+        if (authError) {
+          throw new Error(authError.message || "Error al iniciar sesión");
+        }
+
+        if (!authData.user) {
+          throw new Error("No se pudo obtener la información del usuario");
+        }
 
         // If admin login, verify admin role
-        if (isAdmin && authData.user) {
-          const { data: profile } = await supabase
+        if (isAdmin) {
+          const { data: profile, error: profileError } = await supabase
             .from("profiles")
             .select("role")
             .eq("id", authData.user.id)
             .single();
+
+          if (profileError) {
+            console.error("Error verificando perfil:", profileError);
+            await supabase.auth.signOut();
+            throw new Error(
+              "Error al verificar permisos. Por favor, intentá de nuevo."
+            );
+          }
 
           if (!profile || (profile as { role: string }).role !== "admin") {
             await supabase.auth.signOut();
@@ -51,45 +65,11 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
           }
         }
 
-        // Wait for session to be established and cookies to be set
-        // This is important for production environments
-        let sessionEstablished = false;
-        const { data: { subscription } } = supabase.auth.onAuthStateChange(
-          (event) => {
-            if (event === "SIGNED_IN") {
-              sessionEstablished = true;
-              subscription.unsubscribe();
-            }
-          }
-        );
-
-        // Wait a bit for the session to be established
-        // Check session status directly as well
-        const maxWaitTime = 2000;
-        const checkInterval = 100;
-        let waited = 0;
-
-        while (waited < maxWaitTime && !sessionEstablished) {
-          const { data: { session } } = await supabase.auth.getSession();
-          if (session) {
-            sessionEstablished = true;
-            break;
-          }
-          await new Promise((resolve) => setTimeout(resolve, checkInterval));
-          waited += checkInterval;
-        }
-
-        subscription.unsubscribe();
-
-        // Small additional delay to ensure cookies are set
-        await new Promise((resolve) => setTimeout(resolve, 200));
-
-        // Use window.location.href instead of router.push to ensure full page reload
-        // This ensures cookies are properly set in production
+        // Login exitoso - redirigir inmediatamente
         const redirectPath = redirectTo || (isAdmin ? "/admin" : "/beneficios");
-        window.location.href = redirectPath;
+        window.location.replace(redirectPath);
       } else {
-        const { error } = await supabase.auth.signUp({
+        const { error: signUpError } = await supabase.auth.signUp({
           email,
           password,
           options: {
@@ -99,7 +79,7 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
           },
         });
 
-        if (error) throw error;
+        if (signUpError) throw signUpError;
 
         // Show success message for registration
         setError(null);
@@ -109,6 +89,7 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
         return;
       }
     } catch (err) {
+      console.error("Error en login:", err);
       setError(
         err instanceof Error ? err.message : "Ocurrió un error inesperado"
       );
