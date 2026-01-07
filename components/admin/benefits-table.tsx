@@ -1,18 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
-  Edit,
-  Trash2,
-  MoreVertical,
-  Eye,
-  EyeOff,
-  GripVertical,
-} from "lucide-react";
+  IconEdit,
+  IconTrash,
+  IconEye,
+  IconEyeOff,
+  IconPercentage,
+} from "@tabler/icons-react";
 import type { Benefit } from "@/lib/supabase/types";
 
 interface BenefitsTableProps {
@@ -20,7 +18,6 @@ interface BenefitsTableProps {
 }
 
 export function BenefitsTable({ benefits: initialBenefits }: BenefitsTableProps) {
-  const router = useRouter();
   const supabase = createClient();
   const [benefits, setBenefits] = useState(initialBenefits);
   const [loadingId, setLoadingId] = useState<string | null>(null);
@@ -57,166 +54,114 @@ export function BenefitsTable({ benefits: initialBenefits }: BenefitsTableProps)
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden">
-      {/* Desktop Table */}
-      <div className="hidden md:block overflow-x-auto">
-        <table className="w-full">
-          <thead className="bg-gray-50 border-b">
-            <tr>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                Beneficio
-              </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                Categoría
-              </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                Descuento
-              </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                Estado
-              </th>
-              <th className="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                Acciones
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
-            {benefits.map((benefit) => (
-              <tr
-                key={benefit.id}
-                className="hover:bg-gray-50 transition-colors"
-              >
-                <td className="px-6 py-4">
-                  <div className="flex items-center gap-3">
-                    <GripVertical className="h-4 w-4 text-gray-300 cursor-grab" />
-                    <div>
-                      <p className="font-medium text-gray-900">
-                        {benefit.title}
-                      </p>
-                      {benefit.partner_name && (
-                        <p className="text-sm text-gray-500">
-                          {benefit.partner_name}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </td>
-                <td className="px-6 py-4">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {benefits.map((benefit) => {
+        const isLoading = loadingId === benefit.id;
+        
+        return (
+          <div
+            key={benefit.id}
+            className={`bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md hover:border-gray-300 transition-all duration-200 p-6 ${
+              !benefit.is_active ? "opacity-60" : ""
+            }`}
+          >
+              {/* Header */}
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold text-gray-900 text-base mb-1 line-clamp-2">
+                    {benefit.title}
+                  </h3>
+                  {benefit.partner_name && (
+                    <p className="text-sm text-gray-500 truncate">
+                      {benefit.partner_name}
+                    </p>
+                  )}
+                </div>
+                
+                {/* Status Badge */}
+                <button
+                  onClick={() => toggleActive(benefit.id, benefit.is_active)}
+                  disabled={isLoading}
+                  className={`flex-shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors border-2 ${
+                    benefit.is_active
+                      ? "bg-green-100 text-green-800 border-green-200 hover:bg-green-200"
+                      : "bg-gray-100 text-gray-600 border-gray-200 hover:bg-gray-200"
+                  } ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
+                >
+                  {benefit.is_active ? (
+                    <>
+                      <IconEye className="h-3.5 w-3.5" />
+                      Activo
+                    </>
+                  ) : (
+                    <>
+                      <IconEyeOff className="h-3.5 w-3.5" />
+                      Inactivo
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Description */}
+              {benefit.description && (
+                <p className="text-sm text-gray-600 line-clamp-2 mb-4">
+                  {benefit.description}
+                </p>
+              )}
+
+              {/* Footer */}
+              <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200">
                     {benefit.category}
                   </span>
-                </td>
-                <td className="px-6 py-4">
-                  {benefit.discount_percentage ? (
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700">
+                  {benefit.discount_percentage && (
+                    <span className="inline-flex items-center px-2.5 py-1 rounded text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
                       {benefit.discount_percentage}% OFF
                     </span>
-                  ) : (
-                    <span className="text-gray-400">-</span>
                   )}
-                </td>
-                <td className="px-6 py-4">
-                  <button
-                    onClick={() => toggleActive(benefit.id, benefit.is_active)}
-                    disabled={loadingId === benefit.id}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${
-                      benefit.is_active
-                        ? "bg-green-100 text-green-700 hover:bg-green-200"
-                        : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-                    }`}
-                  >
-                    {benefit.is_active ? (
-                      <>
-                        <Eye className="h-3 w-3" />
-                        Activo
-                      </>
-                    ) : (
-                      <>
-                        <EyeOff className="h-3 w-3" />
-                        Inactivo
-                      </>
-                    )}
-                  </button>
-                </td>
-                <td className="px-6 py-4">
-                  <div className="flex items-center justify-end gap-2">
-                    <Link href={`/admin/beneficios/${benefit.id}`}>
-                      <Button variant="ghost" size="sm">
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                    </Link>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => deleteBenefit(benefit.id)}
-                      disabled={loadingId === benefit.id}
-                      className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                </div>
+
+                {/* Actions */}
+                <div className="flex items-center gap-2">
+                  <Link href={`/admin/beneficios/${benefit.id}`}>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className="h-8 w-8 p-0 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <IconEdit className="h-4 w-4" />
                     </Button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Mobile Cards */}
-      <div className="md:hidden divide-y">
-        {benefits.map((benefit) => (
-          <div key={benefit.id} className="p-4 space-y-3">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="font-medium text-gray-900">{benefit.title}</h3>
-                {benefit.partner_name && (
-                  <p className="text-sm text-gray-500">{benefit.partner_name}</p>
-                )}
+                  </Link>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => deleteBenefit(benefit.id)}
+                    disabled={isLoading}
+                    className="h-8 w-8 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+                  >
+                    <IconTrash className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
-              <button
-                onClick={() => toggleActive(benefit.id, benefit.is_active)}
-                disabled={loadingId === benefit.id}
-                className={`px-2 py-1 rounded-full text-xs font-medium ${
-                  benefit.is_active
-                    ? "bg-green-100 text-green-700"
-                    : "bg-gray-100 text-gray-500"
-                }`}
-              >
-                {benefit.is_active ? "Activo" : "Inactivo"}
-              </button>
             </div>
+          );
+        })}
 
-            <div className="flex items-center gap-2 text-sm">
-              <span className="px-2 py-0.5 rounded bg-gray-100 text-gray-700">
-                {benefit.category}
-              </span>
-              {benefit.discount_percentage && (
-                <span className="px-2 py-0.5 rounded bg-orange-100 text-orange-700">
-                  {benefit.discount_percentage}% OFF
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-2 pt-2 border-t">
-              <Link href={`/admin/beneficios/${benefit.id}`} className="flex-1">
-                <Button variant="outline" size="sm" className="w-full">
-                  <Edit className="h-4 w-4 mr-2" />
-                  Editar
-                </Button>
-              </Link>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => deleteBenefit(benefit.id)}
-                disabled={loadingId === benefit.id}
-                className="text-red-600 border-red-200 hover:bg-red-50"
-              >
-                <Trash2 className="h-4 w-4" />
-              </Button>
-            </div>
+      {/* Empty State */}
+      {benefits.length === 0 && (
+        <div className="col-span-full flex flex-col items-center justify-center py-16 px-4 bg-white rounded-lg border border-dashed border-gray-300">
+          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+            <IconPercentage className="h-8 w-8 text-gray-400" />
           </div>
-        ))}
-      </div>
+          <h3 className="text-lg font-semibold text-gray-900 mb-1">
+            No hay beneficios
+          </h3>
+          <p className="text-sm text-gray-500 text-center max-w-md">
+            Creá tu primer beneficio para comenzar
+          </p>
+        </div>
+      )}
     </div>
   );
 }

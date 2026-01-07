@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { MessageCircle, Shield, Users, TrendingUp, Star, CheckCircle } from "lucide-react"
+import { IconBrandWhatsapp, IconShield, IconUsers, IconTrendingUp, IconStar, IconCircleCheck } from "@tabler/icons-react"
 
 export function HeroVariantB() {
   const handleWhatsAppClick = () => {
@@ -59,15 +59,15 @@ export function HeroVariantB() {
           {/* Eyebrow badges */}
           <div className="flex flex-wrap justify-center gap-2 mb-6">
             <span className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm rounded-full px-3 py-1.5 text-sm font-medium border border-white/20">
-              <Shield className="w-4 h-4" />
+              <IconShield className="w-4 h-4" />
               10 años
             </span>
             <span className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm rounded-full px-3 py-1.5 text-sm font-medium border border-white/20">
-              <Users className="w-4 h-4" />
+              <IconUsers className="w-4 h-4" />
               +20 aseguradoras
             </span>
             <span className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm rounded-full px-3 py-1.5 text-sm font-medium border border-white/20">
-              <TrendingUp className="w-4 h-4" />
+              <IconTrendingUp className="w-4 h-4" />
               Mejores precios
             </span>
           </div>
@@ -111,8 +111,9 @@ export function HeroVariantB() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleWhatsAppClick}
+                className="flex items-center"
               >
-                <MessageCircle className="mr-2 h-5 w-5" />
+                <IconBrandWhatsapp className="h-5 w-5" />
                 WhatsApp
               </a>
             </Button>
@@ -121,17 +122,17 @@ export function HeroVariantB() {
           {/* Trust indicators */}
           <div className="flex flex-wrap justify-center items-center gap-4 text-sm text-white/80">
             <div className="flex items-center gap-1.5">
-              <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+              <IconStar className="w-4 h-4 text-yellow-400 fill-yellow-400" />
               <span className="font-medium">5,000+ clientes</span>
             </div>
             <div className="w-px h-4 bg-white/30" />
             <div className="flex items-center gap-1.5">
-              <CheckCircle className="w-4 h-4" />
+              <IconCircleCheck className="w-4 h-4" />
               <span className="font-medium">Atención personalizada</span>
             </div>
             <div className="w-px h-4 bg-white/30 hidden sm:block" />
             <div className="hidden sm:flex items-center gap-1.5">
-              <Shield className="w-4 h-4" />
+              <IconShield className="w-4 h-4" />
               <span className="font-medium">Sin compromiso</span>
             </div>
           </div>

@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Upload, X, Loader2, ImageIcon } from "lucide-react";
+import { IconUpload, IconX, IconLoader2, IconPhoto } from "@tabler/icons-react";
 
 interface ImageUploadProps {
   value?: string;
@@ -96,7 +96,7 @@ export function ImageUpload({ value, onChange, onRemove }: ImageUploadProps) {
               onClick={() => inputRef.current?.click()}
               disabled={isUploading}
             >
-              <Upload className="h-4 w-4 mr-2" />
+              <IconUpload className="h-4 w-4 mr-2" />
               Cambiar
             </Button>
             <Button
@@ -106,7 +106,7 @@ export function ImageUpload({ value, onChange, onRemove }: ImageUploadProps) {
               onClick={handleRemove}
               disabled={isUploading}
             >
-              <X className="h-4 w-4 mr-2" />
+              <IconX className="h-4 w-4 mr-2" />
               Eliminar
             </Button>
           </div>
@@ -120,13 +120,13 @@ export function ImageUpload({ value, onChange, onRemove }: ImageUploadProps) {
         >
           {isUploading ? (
             <>
-              <Loader2 className="h-10 w-10 text-cyan-500 animate-spin" />
+              <IconLoader2 className="h-10 w-10 text-cyan-500 animate-spin" />
               <span className="text-sm text-gray-500">Subiendo imagen...</span>
             </>
           ) : (
             <>
               <div className="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center">
-                <ImageIcon className="h-7 w-7 text-gray-400" />
+                <IconPhoto className="h-7 w-7 text-gray-400" />
               </div>
               <div className="text-center">
                 <span className="text-sm font-medium text-gray-700">

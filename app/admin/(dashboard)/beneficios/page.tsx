@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { BenefitsTable } from "@/components/admin/benefits-table";
 import { Button } from "@/components/ui/button";
-import { Gift, Plus } from "lucide-react";
+import { IconGift, IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 
 export default async function AdminBeneficiosPage() {
@@ -25,7 +25,7 @@ export default async function AdminBeneficiosPage() {
         </div>
         <Link href="/admin/beneficios/nuevo">
           <Button className="bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500">
-            <Plus className="h-4 w-4 mr-2" />
+            <IconPlus className="h-4 w-4 mr-2" />
             Nuevo Beneficio
           </Button>
         </Link>
@@ -37,7 +37,7 @@ export default async function AdminBeneficiosPage() {
       ) : (
         <div className="bg-white rounded-xl shadow-md p-12 text-center">
           <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Gift className="h-8 w-8 text-gray-400" />
+            <IconGift className="h-8 w-8 text-gray-400" />
           </div>
           <h3 className="text-lg font-semibold text-gray-900 mb-2">
             No hay beneficios
@@ -47,7 +47,7 @@ export default async function AdminBeneficiosPage() {
           </p>
           <Link href="/admin/beneficios/nuevo">
             <Button className="bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500">
-              <Plus className="h-4 w-4 mr-2" />
+              <IconPlus className="h-4 w-4 mr-2" />
               Crear primer beneficio
             </Button>
           </Link>

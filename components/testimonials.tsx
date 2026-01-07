@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card"
-import { Star } from "lucide-react"
+import { IconStar } from "@tabler/icons-react"
 
 export function Testimonials() {
   const testimonials = [
@@ -44,7 +44,7 @@ export function Testimonials() {
           <div className="flex items-center justify-center gap-2 mb-4">
             <div className="flex">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-6 w-6 fill-[var(--warning)] text-[var(--warning)]" />
+                <IconStar key={i} className="h-6 w-6 fill-[var(--warning)] text-[var(--warning)]" />
               ))}
             </div>
             <span className="text-2xl font-bold text-[var(--text-900)]">{averageRating}</span>
@@ -64,7 +64,7 @@ export function Testimonials() {
                 {/* Rating */}
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-[var(--warning)] text-[var(--warning)]" />
+                    <IconStar key={i} className="h-4 w-4 fill-[var(--warning)] text-[var(--warning)]" />
                   ))}
                 </div>
 

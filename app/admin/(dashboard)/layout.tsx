@@ -11,21 +11,27 @@ export default async function AdminDashboardLayout({
 
   const {
     data: { user },
+    error: authError,
   } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (authError || !user) {
     redirect("/admin/login");
   }
 
   // Check if user is admin
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("role")
     .eq("id", user.id)
     .single();
 
-  if (profile?.role !== "admin") {
-    redirect("/");
+  // If profile doesn't exist or user is not admin, redirect to login
+  if (
+    profileError ||
+    !profile ||
+    (profile as { role: string }).role !== "admin"
+  ) {
+    redirect("/admin/login");
   }
 
   return (

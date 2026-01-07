@@ -1,36 +1,36 @@
 import { Card, CardContent } from "@/components/ui/card"
-import { DollarSign, Users, Shield, CreditCard, Clock, Award } from "lucide-react"
+import { IconCurrencyDollar, IconUsers, IconShield, IconCreditCard, IconClock, IconAward } from "@tabler/icons-react"
 
 export function Benefits() {
   const benefits = [
     {
-      icon: DollarSign,
+      icon: IconCurrencyDollar,
       title: "Mejores precios",
       description: "Comparamos múltiples aseguradoras para encontrar la cobertura ideal al mejor precio del mercado.",
     },
     {
-      icon: Users,
+      icon: IconUsers,
       title: "Asesoramiento independiente",
       description:
         "Te ayudamos a elegir sin compromisos. Nuestro objetivo es que encuentres el seguro perfecto para vos.",
     },
     {
-      icon: Shield,
+      icon: IconShield,
       title: "Gestión de siniestros",
       description: "Te acompañamos en todo el proceso. Gestionamos tu siniestro de principio a fin sin complicaciones.",
     },
     {
-      icon: CreditCard,
+      icon: IconCreditCard,
       title: "Pago flexible",
       description: "Elegí la forma de pago que mejor se adapte a tus necesidades: mensual, trimestral o anual.",
     },
     {
-      icon: Clock,
+      icon: IconClock,
       title: "Respuesta rápida",
       description: "Recibí tu cotización en menos de 24 horas hábiles. Atención personalizada cuando la necesites.",
     },
     {
-      icon: Award,
+      icon: IconAward,
       title: "10 años de experiencia",
       description:
         "Una década conectando personas con las mejores coberturas. Miles de clientes satisfechos nos respaldan.",

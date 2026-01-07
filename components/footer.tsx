@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react"
+import { IconMail, IconBrandWhatsapp, IconMapPin, IconBrandFacebook, IconBrandInstagram, IconBrandLinkedin } from "@tabler/icons-react"
 
 export function Footer() {
   return (
@@ -23,7 +23,7 @@ export function Footer() {
                 href="mailto:contacto@salvis.com"
                 className="flex items-center gap-2 text-white/80 hover:text-white transition-colors"
               >
-                <Mail className="h-4 w-4" />
+                <IconMail className="h-4 w-4" />
                 contacto@salvis.com
               </a>
               <a
@@ -32,11 +32,11 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-white/80 hover:text-white transition-colors"
               >
-                <Phone className="h-4 w-4" />
-                +54 XX XXXX-XXXX
+                <IconBrandWhatsapp className="h-4 w-4" />
+                +54 9 11 2246-4001
               </a>
               <div className="flex items-center gap-2 text-white/80">
-                <MapPin className="h-4 w-4" />
+                <IconMapPin className="h-4 w-4" />
                 Argentina
               </div>
             </div>
@@ -85,7 +85,7 @@ export function Footer() {
                 className="text-white/80 hover:text-white transition-colors"
                 aria-label="Facebook"
               >
-                <Facebook className="h-5 w-5" />
+                <IconBrandFacebook className="h-5 w-5" />
               </a>
               <a
                 href="#"
@@ -94,7 +94,7 @@ export function Footer() {
                 className="text-white/80 hover:text-white transition-colors"
                 aria-label="Instagram"
               >
-                <Instagram className="h-5 w-5" />
+                <IconBrandInstagram className="h-5 w-5" />
               </a>
               <a
                 href="#"
@@ -103,7 +103,7 @@ export function Footer() {
                 className="text-white/80 hover:text-white transition-colors"
                 aria-label="LinkedIn"
               >
-                <Linkedin className="h-5 w-5" />
+                <IconBrandLinkedin className="h-5 w-5" />
               </a>
             </div>
           </div>

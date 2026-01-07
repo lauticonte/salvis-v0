@@ -1,7 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
 
-import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { AuthProvider } from "@/components/auth/auth-provider"
 import "./globals.css"
@@ -58,7 +57,7 @@ export default function RootLayout({
                 name: "Salvis Organización de Seguros",
                 logo: "/logo-complete.png",
                 url: typeof window !== "undefined" ? window.location.origin : "",
-                telephone: "+54XXXXXXXXXX",
+                telephone: "+5491122464001",
                 areaServed: {
                   "@type": "Country",
                   name: "Argentina",
@@ -74,7 +73,6 @@ export default function RootLayout({
         <AuthProvider>
           {children}
         </AuthProvider>
-        <Analytics />
       </body>
     </html>
   )

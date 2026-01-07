@@ -1,13 +1,19 @@
 import { createClient } from "@/lib/supabase/server";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Gift, Clock, CheckCircle } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  IconGift,
+  IconFileText,
+  IconArrowRight,
+  IconTrendingUp,
+  IconClock,
+  IconCheck,
+} from "@tabler/icons-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 
 export default async function AdminDashboard() {
   const supabase = await createClient();
 
-  // Get statistics
+  // Get statistics for both panels
   const { count: totalBenefits } = await supabase
     .from("benefits")
     .select("*", { count: "exact", head: true });
@@ -17,122 +23,190 @@ export default async function AdminDashboard() {
     .select("*", { count: "exact", head: true })
     .eq("is_active", true);
 
-  const { data: recentBenefits } = await supabase
-    .from("benefits")
-    .select("id, title, is_active, created_at")
-    .order("created_at", { ascending: false })
-    .limit(5);
+  const { count: totalQuotes } = await supabase
+    .from("quotes")
+    .select("*", { count: "exact", head: true });
 
-  const stats = [
+  const { count: pendingQuotes } = await supabase
+    .from("quotes")
+    .select("*", { count: "exact", head: true })
+    .eq("status", "pending");
+
+  const panels = [
     {
-      name: "Total Beneficios",
-      value: totalBenefits || 0,
-      icon: Gift,
-      color: "from-cyan-500 to-teal-500",
+      id: "beneficios",
+      title: "BENEFICIOS",
+      description: "Gestioná todos los beneficios disponibles para tus clientes",
+      href: "/admin/beneficios",
+      icon: IconGift,
+      gradient: "from-cyan-500 to-teal-500",
+      bgGradient: "from-cyan-50 to-teal-50",
+      stats: [
+        { label: "Total", value: totalBenefits || 0 },
+        { label: "Activos", value: activeBenefits || 0 },
+      ],
     },
     {
-      name: "Beneficios Activos",
-      value: activeBenefits || 0,
-      icon: CheckCircle,
-      color: "from-green-500 to-emerald-500",
-    },
-    {
-      name: "Inactivos",
-      value: (totalBenefits || 0) - (activeBenefits || 0),
-      icon: Clock,
-      color: "from-orange-500 to-amber-500",
+      id: "cotizaciones",
+      title: "COTIZACIONES",
+      description: "Revisá y gestioná todas las solicitudes de cotización",
+      href: "/admin/cotizaciones",
+      icon: IconFileText,
+      gradient: "from-blue-500 to-indigo-500",
+      bgGradient: "from-blue-50 to-indigo-50",
+      stats: [
+        { label: "Total", value: totalQuotes || 0 },
+        { label: "Pendientes", value: pendingQuotes || 0 },
+      ],
     },
   ];
 
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-          <p className="text-gray-600">
-            Bienvenido al panel de administración de Salvis
-          </p>
-        </div>
-        <Link href="/admin/beneficios/nuevo">
-          <Button className="bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500">
-            <Gift className="h-4 w-4 mr-2" />
-            Nuevo Beneficio
-          </Button>
-        </Link>
+      <div>
+        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+        <p className="text-gray-600 mt-2">
+          Seleccioná el panel que querés gestionar
+        </p>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {stats.map((stat) => (
-          <Card key={stat.name} className="border-0 shadow-md">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-4">
-                <div
-                  className={`w-12 h-12 bg-gradient-to-br ${stat.color} rounded-xl flex items-center justify-center shadow-lg`}
-                >
-                  <stat.icon className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-sm text-gray-500">{stat.name}</p>
-                  <p className="text-2xl font-bold text-gray-900">
-                    {stat.value}
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {/* Recent Benefits */}
-      <Card className="border-0 shadow-md">
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="text-lg">Beneficios Recientes</CardTitle>
-          <Link href="/admin/beneficios">
-            <Button variant="ghost" size="sm">
-              Ver todos
-            </Button>
-          </Link>
-        </CardHeader>
-        <CardContent>
-          {recentBenefits && recentBenefits.length > 0 ? (
-            <div className="space-y-4">
-              {recentBenefits.map((benefit) => (
-                <Link
-                  key={benefit.id}
-                  href={`/admin/beneficios/${benefit.id}`}
-                  className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-2 h-2 rounded-full ${
-                        benefit.is_active ? "bg-green-500" : "bg-gray-300"
-                      }`}
-                    />
-                    <span className="font-medium text-gray-900">
-                      {benefit.title}
-                    </span>
+      {/* Panel Selection Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {panels.map((panel) => {
+          const Icon = panel.icon;
+          return (
+            <Link
+              key={panel.id}
+              href={panel.href}
+              className="group block"
+            >
+              <Card className="border-2 border-gray-200 hover:border-gray-300 transition-all duration-300 hover:shadow-xl overflow-hidden h-full">
+                <CardContent className="p-0">
+                  {/* Header with gradient */}
+                  <div
+                    className={`bg-gradient-to-br ${panel.gradient} p-6 relative overflow-hidden`}
+                  >
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+                    <div className="relative z-10 flex items-center justify-between">
+                      <div className="flex items-center gap-5 flex-1">
+                        <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                          <Icon className="h-8 w-8 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
+                            {panel.title}
+                          </h2>
+                          <p className="text-white/90 text-sm mt-2">
+                            {panel.description}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-white group-hover:translate-x-1 transition-transform">
+                        <IconArrowRight className="h-7 w-7" />
+                      </div>
+                    </div>
                   </div>
-                  <span className="text-sm text-gray-500">
-                    {new Date(benefit.created_at).toLocaleDateString("es-AR")}
-                  </span>
-                </Link>
-              ))}
+
+                  {/* Stats */}
+                  <div className={`bg-gradient-to-br ${panel.bgGradient} p-6`}>
+                    <div className="flex items-center justify-between">
+                      {panel.stats.map((stat, index) => (
+                        <div
+                          key={index}
+                          className="flex flex-col items-center flex-1"
+                        >
+                          <span className="text-3xl font-bold text-gray-900">
+                            {stat.value}
+                          </span>
+                          <span className="text-sm text-gray-600 mt-1">
+                            {stat.label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Footer */}
+                  <div className="p-4 bg-white border-t border-gray-100">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-600">Acceder al panel</span>
+                      <IconArrowRight className="h-4 w-4 text-gray-400 group-hover:text-gray-600 group-hover:translate-x-1 transition-all" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          );
+        })}
+      </div>
+
+      {/* Quick Stats Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card className="border-0 shadow-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-lg flex items-center justify-center">
+                <IconGift className="h-5 w-5 text-white" />
+              </div>
+              <div>
+                <p className="text-xs text-gray-500">Beneficios</p>
+                <p className="text-lg font-bold text-gray-900">
+                  {totalBenefits || 0}
+                </p>
+              </div>
             </div>
-          ) : (
-            <div className="text-center py-8 text-gray-500">
-              <Gift className="h-12 w-12 mx-auto mb-3 text-gray-300" />
-              <p>No hay beneficios todavía</p>
-              <Link href="/admin/beneficios/nuevo">
-                <Button variant="link" className="text-cyan-600">
-                  Crear el primero
-                </Button>
-              </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="border-0 shadow-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center">
+                <IconCheck className="h-5 w-5 text-white" />
+              </div>
+              <div>
+                <p className="text-xs text-gray-500">Activos</p>
+                <p className="text-lg font-bold text-gray-900">
+                  {activeBenefits || 0}
+                </p>
+              </div>
             </div>
-          )}
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+
+        <Card className="border-0 shadow-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center">
+                <IconFileText className="h-5 w-5 text-white" />
+              </div>
+              <div>
+                <p className="text-xs text-gray-500">Cotizaciones</p>
+                <p className="text-lg font-bold text-gray-900">
+                  {totalQuotes || 0}
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-0 shadow-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-amber-500 rounded-lg flex items-center justify-center">
+                <IconClock className="h-5 w-5 text-white" />
+              </div>
+              <div>
+                <p className="text-xs text-gray-500">Pendientes</p>
+                <p className="text-lg font-bold text-gray-900">
+                  {pendingQuotes || 0}
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

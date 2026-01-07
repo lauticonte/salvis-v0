@@ -7,19 +7,21 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Button } from "@/components/ui/button";
 import {
-  LayoutDashboard,
-  Gift,
-  LogOut,
-  Menu,
-  X,
-  Home,
-  User,
-} from "lucide-react";
+  IconLayoutDashboard,
+  IconGift,
+  IconFileText,
+  IconLogout,
+  IconMenu2,
+  IconX,
+  IconHome,
+  IconUser,
+} from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 const navigation = [
-  { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
-  { name: "Beneficios", href: "/admin/beneficios", icon: Gift },
+  { name: "Dashboard", href: "/admin", icon: IconLayoutDashboard },
+  { name: "Beneficios", href: "/admin/beneficios", icon: IconGift },
+  { name: "Cotizaciones", href: "/admin/cotizaciones", icon: IconFileText },
 ];
 
 export function AdminSidebar() {
@@ -35,14 +37,14 @@ export function AdminSidebar() {
   const SidebarContent = () => (
     <>
       {/* Logo */}
-      <div className="flex h-16 shrink-0 items-center px-6 border-b border-slate-700">
+      <div className="flex h-20 shrink-0 items-center px-6 py-4 mt-2 border-b border-slate-700">
         <Link href="/admin">
           <Image
             src="/RGB-Blanco-Completo-SVG.svg"
             alt="Salvis"
-            width={1695}
-            height={672}
-            className="h-8 w-auto"
+            width={1200}
+            height={1800}
+            className="h-16 px-4 mb-4 w-auto"
           />
         </Link>
       </div>
@@ -80,7 +82,7 @@ export function AdminSidebar() {
           href="/"
           className="flex items-center gap-3 px-3 py-2 text-sm text-slate-400 hover:text-white transition-colors"
         >
-          <Home className="h-5 w-5" />
+          <IconHome className="h-5 w-5" />
           Ver sitio
         </Link>
 
@@ -88,7 +90,7 @@ export function AdminSidebar() {
         {user && (
           <div className="flex items-center gap-3 px-3 py-2">
             <div className="w-8 h-8 bg-slate-600 rounded-full flex items-center justify-center">
-              <User className="h-4 w-4 text-slate-300" />
+              <IconUser className="h-4 w-4 text-slate-300" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm text-white truncate">{user.email}</p>
@@ -103,7 +105,7 @@ export function AdminSidebar() {
           onClick={handleSignOut}
           className="w-full justify-start text-slate-400 hover:text-white hover:bg-slate-700"
         >
-          <LogOut className="h-5 w-5 mr-3" />
+          <IconLogout className="h-5 w-5 mr-3" />
           Cerrar sesión
         </Button>
       </div>
@@ -131,9 +133,9 @@ export function AdminSidebar() {
             className="text-white hover:bg-slate-700"
           >
             {mobileMenuOpen ? (
-              <X className="h-6 w-6" />
+              <IconX className="h-6 w-6" />
             ) : (
-              <Menu className="h-6 w-6" />
+              <IconMenu2 className="h-6 w-6" />
             )}
           </Button>
         </div>

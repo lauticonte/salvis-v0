@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, Lock, Loader2, AlertCircle } from "lucide-react";
+import { IconMail, IconLock, IconLoader2, IconAlertCircle } from "@tabler/icons-react";
 
 interface LoginFormProps {
   redirectTo?: string;
@@ -30,12 +30,28 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
 
     try {
       if (mode === "login") {
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data: authData, error } = await supabase.auth.signInWithPassword({
           email,
           password,
         });
 
         if (error) throw error;
+
+        // If admin login, verify admin role
+        if (isAdmin && authData.user) {
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", authData.user.id)
+            .single();
+
+          if (!profile || (profile as { role: string }).role !== "admin") {
+            await supabase.auth.signOut();
+            throw new Error(
+              "No tenés permisos de administrador. Contactá al administrador del sistema."
+            );
+          }
+        }
       } else {
         const { error } = await supabase.auth.signUp({
           email,
@@ -72,7 +88,7 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
         <div className="flex items-center gap-2 p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg">
-          <AlertCircle className="h-4 w-4 flex-shrink-0" />
+          <IconAlertCircle className="h-4 w-4 flex-shrink-0" />
           <span>{error}</span>
         </div>
       )}
@@ -82,7 +98,7 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
           Email
         </Label>
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+          <IconMail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
           <Input
             id="email"
             type="email"
@@ -100,7 +116,7 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
           Contraseña
         </Label>
         <div className="relative">
-          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+          <IconLock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
           <Input
             id="password"
             type="password"
@@ -121,7 +137,7 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
       >
         {isLoading ? (
           <>
-            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+            <IconLoader2 className="mr-2 h-5 w-5 animate-spin" />
             {mode === "login" ? "Iniciando sesión..." : "Registrando..."}
           </>
         ) : mode === "login" ? (

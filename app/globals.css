@@ -4,12 +4,16 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Salvis Brand Colors */
-  --brand-900: #003b55;
-  --brand-700: #194e66;
-  --brand-600: #336277;
-  --brand-400: #668999;
-  --brand-200: #b2c4cc;
+  /* Salvis Brand Colors - basado en #0a1628 */
+  --brand-900: #0a1628;
+  --brand-800: #122236;
+  --brand-700: #1a2d45;
+  --brand-600: #243a54;
+  --brand-500: #2f4863;
+  --brand-400: #4a6480;
+  --brand-300: #6b839c;
+  --brand-200: #9aacbe;
+  --brand-100: #e8ecf0;
 
   /* Base Colors */
   --bg: #ffffff;
@@ -33,7 +37,7 @@
   --card-foreground: #111827;
   --popover: #ffffff;
   --popover-foreground: #111827;
-  --primary: #003b55;
+  --primary: #0a1628;
   --primary-foreground: #ffffff;
   --secondary: #b2c4cc;
   --secondary-foreground: #003b55;
@@ -156,4 +160,67 @@
 
 .text-pretty {
   text-wrap: pretty;
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide WhatsApp floating button when mobile menu is open */
+.mobile-menu-open .whatsapp-float {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Page transition animations */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loading-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-page-in {
+  animation: page-fade-in 0.4s ease-out;
+}
+
+.animate-loading-bar {
+  animation: loading-bar 1.2s ease-in-out infinite;
+}
+
+/* Hero fade-in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out both;
 }

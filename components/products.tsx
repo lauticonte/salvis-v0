@@ -1,7 +1,7 @@
 "use client"
 
 import { Card, CardContent } from "@/components/ui/card"
-import { Car, Home, FileCheck, Building2, Heart } from "lucide-react"
+import { IconCar, IconHome, IconFileCheck, IconBuilding, IconHeart, IconShield } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import {
   Carousel,
@@ -14,10 +14,11 @@ import { useEffect, useState } from "react"
 export function Products() {
   const [api, setApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
 
   const products = [
     {
-      icon: Car,
+      icon: IconCar,
       title: "Automotores",
       description:
         "Protección completa para tu vehículo. Cobertura contra todo riesgo, terceros completo y más opciones.",
@@ -26,7 +27,7 @@ export function Products() {
       iconBg: "bg-blue-500",
     },
     {
-      icon: Home,
+      icon: IconHome,
       title: "Hogar",
       description: "Cuidamos lo que más querés. Desde tu casa hasta tus dispositivos, mascotas y bicicletas.",
       features: ["Hogar integral", "Mascotas", "Celulares y dispositivos", "Bicicletas"],
@@ -34,7 +35,7 @@ export function Products() {
       iconBg: "bg-emerald-500",
     },
     {
-      icon: FileCheck,
+      icon: IconFileCheck,
       title: "Cauciones",
       description: "Garantías y fianzas para tus operaciones comerciales y contratos de alquiler.",
       features: ["Alquiler", "Contratos comerciales", "Licitaciones", "Aduanas"],
@@ -42,7 +43,7 @@ export function Products() {
       iconBg: "bg-amber-500",
     },
     {
-      icon: Building2,
+      icon: IconBuilding,
       title: "Asesoramiento PYME",
       description: "Soluciones integrales para tu empresa. Protegé tu negocio con coberturas especializadas.",
       features: ["Todo riesgo operativo", "Integral de comercio", "Responsabilidad civil", "Riesgos del trabajo"],
@@ -50,7 +51,7 @@ export function Products() {
       iconBg: "bg-purple-500",
     },
     {
-      icon: Heart,
+      icon: IconHeart,
       title: "Seguros de Vida",
       description: "Planificá tu futuro y el de tu familia. Seguros de vida y planes de retiro personalizados.",
       features: ["Vida individual", "Vida colectivo", "Retiro", "Ahorro"],
@@ -68,6 +69,22 @@ export function Products() {
       setCurrent(api.selectedScrollSnap())
     })
   }, [api])
+
+  // Auto-play carousel
+  useEffect(() => {
+    if (!api || isPaused) return
+
+    const interval = setInterval(() => {
+      if (api.canScrollNext()) {
+        api.scrollNext()
+      } else {
+        // Si llegamos al final, volver al inicio
+        api.scrollTo(0)
+      }
+    }, 5000) // Cambiar cada 5 segundos
+
+    return () => clearInterval(interval)
+  }, [api, isPaused])
 
   const scrollToForm = () => {
     document.getElementById("cotizar")?.scrollIntoView({ behavior: "smooth" })
@@ -123,11 +140,12 @@ export function Products() {
     <section id="productos" className="py-10 md:py-28 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <div className="inline-block mb-4">
-            <span className="text-[var(--brand-900)] font-semibold text-sm uppercase tracking-wider bg-[var(--brand-100)] px-4 py-2 rounded-full">
-              Nuestros Productos
-            </span>
-          </div>
+        <div className="inline-block mb-4">
+              <span className="inline-flex items-center gap-2 text-[var(--brand-500)] font-semibold text-sm uppercase tracking-wider bg-[var(--brand-100)] px-4 py-2 rounded-full">
+                <IconShield className="w-4 h-4" />
+                NUESTROS PRODUCTOS
+              </span>
+            </div>
           <h2 className="text-4xl md:text-5xl font-bold text-[var(--text-900)] mb-6 text-balance">
             Coberturas para cada necesidad
           </h2>
@@ -143,8 +161,11 @@ export function Products() {
             opts={{
               align: "center",
               loop: true,
+              duration: 30, // Duración de la transición en ms
             }}
             className="w-full"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
           >
             <CarouselContent className="-ml-2 md:-ml-4">
               {products.map((product, index) => (
@@ -159,7 +180,12 @@ export function Products() {
               {products.map((_, index) => (
                 <button
                   key={index}
-                  onClick={() => api?.scrollTo(index)}
+                  onClick={() => {
+                    api?.scrollTo(index)
+                    setIsPaused(true)
+                    // Reanudar después de 3 segundos de inactividad
+                    setTimeout(() => setIsPaused(false), 3000)
+                  }}
                   className={`transition-all rounded-full ${
                     current === index
                       ? "w-8 h-2 bg-[var(--brand-900)]"
@@ -183,7 +209,7 @@ export function Products() {
           <Button
             onClick={scrollToForm}
             size="lg"
-            className="bg-[var(--brand-900)] hover:bg-[var(--brand-700)] text-white font-semibold text-lg h-14 px-10"
+            className="bg-[var(--brand-700)] hover:bg-[var(--brand-600)] text-white font-semibold text-lg h-14 px-10"
           >
             Consultá por otros productos
           </Button>

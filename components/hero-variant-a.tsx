@@ -2,19 +2,27 @@
 
 import type React from "react";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
-  MessageCircle,
-  Shield,
-  Users,
-  TrendingUp,
-  Star,
-  CheckCircle,
-} from "lucide-react";
+  IconBrandWhatsapp,
+  IconShield,
+  IconUsers,
+  IconTrendingUp,
+  IconStar,
+  IconCircleCheck,
+  IconContract,
+  IconLoader2,
+  IconArrowRight,
+} from "@tabler/icons-react";
 
 export function HeroVariantA() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [isIframeLoaded, setIsIframeLoaded] = useState(false);
+  const [minTimeElapsed, setMinTimeElapsed] = useState(false);
+
+  // El iframe se muestra solo cuando AMBAS condiciones se cumplen
+  const showIframe = isIframeLoaded && minTimeElapsed;
 
   const handleWhatsAppClick = () => {
     if (typeof window !== "undefined" && (window as any).gtag) {
@@ -24,6 +32,15 @@ export function HeroVariantA() {
       });
     }
   };
+
+  // Tiempo mínimo de carga (2 segundos)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setMinTimeElapsed(true);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     // Intentar ocultar el span con clase "legal" que contiene el texto promocional
@@ -103,66 +120,92 @@ export function HeroVariantA() {
   }, []);
 
   return (
-    <section className="relative min-h-[70vh] md:min-h-[85vh] flex items-center overflow-hidden pt-16 bg-white">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#002840] via-[#003B55] to-[#111827]" />
-
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-br from-cyan-400/20 to-transparent rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-teal-400/15 to-transparent rounded-full blur-3xl animate-pulse delay-1000" />
-      </div>
-
-      <div
-        className="absolute inset-0 opacity-[0.02]"
+    <section className="relative min-h-[75vh] md:min-h-[90vh] flex items-center overflow-hidden pt-20">
+      {/* Fondo sólido */}
+      <div className="absolute inset-0 bg-[var(--brand-900)]" />
+      
+      {/* Patrón de rayas diagonales */}
+      <div 
+        className="absolute inset-0 opacity-[0.035]"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M0 0h1v60H0zM0 0h60v1H0z' fill='%23fff'/%3E%3C/svg%3E")`,
-          backgroundSize: "60px 60px",
+          backgroundImage: `repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 40px,
+            rgba(255,255,255,0.5) 40px,
+            rgba(255,255,255,0.5) 41px
+          )`,
         }}
       />
 
       <div className="container mx-auto px-4 py-12 md:py-16 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-7xl mx-auto">
           {/* Left Column: Content */}
-          <div className="text-center lg:text-left text-white">
-            <h1
-              className="font-bold mb-4 md:mb-6 text-balance leading-[1.15] tracking-tight"
-              style={{
-                fontSize: "clamp(36px, 7vw, 58px)",
-                textShadow: "0 2px 20px rgba(0,0,0,0.3)",
-              }}
+          <div className="text-center lg:text-left">
+            {/* Eyebrow */}
+            <p 
+              className="text-white/40 text-xs mb-5 tracking-wide animate-fade-in"
+              style={{ animationDelay: "0.1s" }}
             >
-              Encontrá tu seguro ideal{" "}
-              <span className="text-cyan-300">en minutos</span>
-            </h1>
-
-            {/* Eyebrow badges */}
-            <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-6">
-              <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md rounded-full px-2.5 py-2 sm:text-sm text-[10px] font-semibold border border-white/30 shadow-lg">
-                <Users className="w-3.5 h-3.5" />
-                +15 Compañías
-              </span>
-              <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md rounded-full px-2.5 py-2 sm:text-sm text-[10px] font-semibold border border-white/30 shadow-lg">
-                <Shield className="w-3.5 h-3.5" />
-                10 años
-              </span>
-              <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md rounded-full px-2.5 py-2 sm:text-sm text-[10px] font-semibold border border-white/30 shadow-lg">
-                <TrendingUp className="w-3.5 h-3.5" />
-                Mejores Precios
-              </span>
-            </div>
-
-            <p
-              className="text-white/95 mb-6 md:mb-8 leading-relaxed max-w-[60ch] mx-auto lg:mx-0"
-              style={{
-                fontSize: "clamp(16px, 2.2vw, 19px)",
-                textShadow: "0 1px 10px rgba(0,0,0,0.2)",
-              }}
-            >
-              Comparamos aseguradoras para que elijas la
-              mejor cobertura al precio más competitivo.
+             Organización de Seguros · Más de 10 años en el mercado
             </p>
 
+            <h1
+              className="mb-6 leading-[1.08] animate-fade-in"
+              style={{
+                fontSize: "clamp(34px, 5.5vw, 56px)",
+                letterSpacing: "-0.025em",
+                animationDelay: "0.2s",
+              }}
+            >
+              <span className="block text-white/60 font-normal">Compará y</span>
+              <span className="block text-white font-extrabold leading-tight">
+                ahorrá hasta un{" "}
+                <span 
+                  className="relative inline-block"
+                >
+                  <span className="relative z-10 font-extrabold text-4xl md:text-6xl text-[#25D366]">30%</span>
+                  <span 
+                    className="absolute -inset-x-2 inset-y-0 bg-white/10 -skew-x-6 rounded"
+                    aria-hidden="true"
+                  />
+                </span>
+              </span>
+              <span className="block text-white font-extrabold ">en tu seguro.</span>
+            </h1>
+
+            <p
+              className="text-white/50 mb-8 leading-relaxed max-w-[42ch] mx-auto lg:mx-0 animate-fade-in"
+              style={{ 
+                fontSize: "clamp(15px, 1.8vw, 17px)",
+                animationDelay: "0.3s" 
+              }}
+            >
+              Cotizamos en más de 10 aseguradoras para encontrarte 
+              la mejor cobertura al menor precio. 
+              
+              Confiá en profesionales.
+            </p>
+
+            {/* Stats - inline, simple
+            <div 
+              className="flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2 mb-8 text-sm animate-fade-in"
+              style={{ animationDelay: "0.4s" }}
+            >
+              <span className="text-white/40">
+                <span className="text-white font-medium">5,000+</span> clientes
+              </span>
+              <span className="text-white/40 flex items-center gap-1">
+                <IconStar className="w-3.5 h-3.5 text-white/80 fill-white/80" />
+                <span className="text-white font-medium">4.9</span> opiniones
+              </span>
+            </div> */}
+
             {/* CTAs - Desktop */}
-            <div className="hidden lg:flex gap-4 mb-8">
+            <div 
+              className="hidden gap-3 animate-fade-in"
+              style={{ animationDelay: "0.5s" }}
+            >
               <Button
                 size="lg"
                 onClick={() =>
@@ -170,122 +213,113 @@ export function HeroVariantA() {
                     .getElementById("cotizar")
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
-                className="bg-white text-[var(--brand-900)] hover:bg-cyan-50 font-bold h-12 px-8 shadow-xl transition-all hover:scale-105 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="bg-white text-[#0a1628] hover:bg-white/90 font-medium h-12 px-6 rounded-lg transition-all"
               >
-                Cotizar gratis
+                Cotizar ahora
+                <IconArrowRight className="w-4 h-4 ml-2" />
               </Button>
               <Button
                 size="lg"
-                variant="outline"
+                variant="ghost"
                 asChild
-                className="border-2 border-white/80 text-white hover:bg-white hover:text-[var(--brand-900)] font-bold h-12 px-8 bg-white/10 backdrop-blur-md transition-all hover:scale-105 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="text-white/70 hover:text-white hover:bg-white/5 font-medium h-12 px-6 rounded-lg transition-all"
               >
                 <a
                   href="https://wa.me/5491122464001?text=Hola,%20quiero%20cotizar%20mi%20seguro"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleWhatsAppClick}
+                  className="flex items-center gap-2"
                 >
-                  <MessageCircle className="mr-2 h-5 w-5" />
+                  <IconBrandWhatsapp className="h-5 w-5 text-[#25D366]" />
                   WhatsApp
                 </a>
               </Button>
             </div>
-
-            {/* Trust indicators */}
-            <div className="flex flex-wrap justify-center lg:justify-start items-center gap-4 text-sm text-white/90">
-              <div className="flex items-center gap-1.5 font-medium">
-                <Star className="w-4 h-4 text-yellow-300 fill-yellow-300" />
-                <span>5,000+ clientes</span>
-              </div>
-              <div className="w-px h-4 bg-white/40" />
-              <div className="flex items-center gap-1.5 font-medium">
-                <CheckCircle className="w-4 h-4 text-cyan-300" />
-                <span>Atención a Medida</span>
-              </div>
-              <div className="w-px h-4 bg-white/40 hidden sm:block" />
-              <div className="hidden sm:flex items-center gap-1.5 font-medium">
-                <Shield className="w-4 h-4 text-cyan-300" />
-                <span>Sin compromiso</span>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Cotizador San Cristóbal */}
-          <div className="w-full max-w-md mx-auto lg:mx-0">
-            <div
-              className="bg-white rounded-2xl p-6 md:p-8 shadow-2xl backdrop-blur-sm border border-white/20 overflow-hidden"
-              style={{ boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }}
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--brand-900)] to-[var(--brand-700)] flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-white" />
+          <div 
+            className="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto animate-fade-in"
+            style={{ animationDelay: "0.3s" }}
+          >
+            {/* Card simple */}
+            <div className="bg-white rounded-xl overflow-hidden shadow-2xl">
+              <div className="p-5">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-[var(--brand-600)] flex items-center justify-center">
+                    <IconContract className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h2 className="text-base font-semibold text-gray-900">
+                      Cotizá tu seguro
+                    </h2>
+                    <p className="text-xs text-gray-500">
+                      Resultado en 2 minutos
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-[var(--text-900)]">
-                    Cotizá ahora
-                  </h2>
-                  <p className="text-sm text-[var(--text-600)]">
-                    Respuesta en menos de 2 minutos
-                  </p>
-                </div>
-              </div>
 
-              {/* Cotizador San Cristóbal embebido */}
-              <div 
-                className="w-full rounded-xl overflow-hidden relative"
-                style={{ 
-                  height: "600px",
-                }}
-              >
-                <iframe
-                  ref={iframeRef}
-                  src="https://www.sancristobal.com.ar/pas/grupo-salvis-conte-julian-tobias/cotizar"
-                  className="w-full border-0"
-                  style={{ 
-                    height: "100%",
-                    width: "100%",
-                  }}
-                  title="Cotizador San Cristóbal"
-                  allow="clipboard-read; clipboard-write"
-                  loading="lazy"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
-                />
-              </div>
-
-              {/* Botón alternativo si el iframe no carga */}
-              <div className="mt-4 pt-4 border-t border-gray-200">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  asChild
-                  className="w-full"
+                {/* Cotizador San Cristóbal embebido */}
+                <div 
+                  className="w-full rounded-lg overflow-hidden relative bg-gray-50"
+                  style={{ height: "500px" }}
                 >
+                  {/* Loading Skeleton */}
+                  <div 
+                    className={`absolute inset-0 z-10 bg-gray-50 rounded-lg transition-all duration-500 ${
+                      showIframe 
+                        ? "opacity-0 pointer-events-none" 
+                        : "opacity-100"
+                    }`}
+                  >
+                    <div className="h-full flex flex-col items-center justify-center">
+                      {/* Simple spinner */}
+                      <div className="w-8 h-8 border-2 border-gray-200 border-t-gray-600 rounded-full animate-spin mb-4" />
+                      <p className="text-gray-500 text-sm">Cargando cotizador...</p>
+                    </div>
+                  </div>
+                  
+                  {/* Iframe */}
+                  <iframe
+                    ref={iframeRef}
+                    src="https://www.sancristobal.com.ar/pas/grupo-salvis-conte-julian-tobias/cotizar"
+                    className={`w-full border-0 transition-opacity duration-700 ease-out ${
+                      showIframe ? "opacity-100" : "opacity-0"
+                    }`}
+                    style={{ 
+                      height: "100%",
+                      width: "100%",
+                    }}
+                    title="Cotizador San Cristóbal"
+                    allow="clipboard-read; clipboard-write"
+                    loading="lazy"
+                    sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
+                    onLoad={() => setIsIframeLoaded(true)}
+                  />
+                </div>
+
+                {/* Footer del card */}
+                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
                   <a
                     href="https://www.sancristobal.com.ar/pas/grupo-salvis-conte-julian-tobias/cotizar"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs"
+                    className="hover:text-gray-600 transition-colors"
                   >
-                    Abrir cotizador en nueva ventana
+                    Abrir en nueva ventana
                   </a>
-                </Button>
-              </div>
-
-              <div className="mt-4 pt-4 border-t border-gray-200 text-center">
-                <p className="text-xs text-[var(--text-600)]">
-                  O escribinos directamente por{" "}
                   <a
                     href="https://wa.me/5491122464001?text=Hola,%20quiero%20cotizar%20mi%20seguro"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handleWhatsAppClick}
-                    className="text-[var(--brand-900)] font-semibold hover:underline inline-flex items-center gap-1"
+                    className="inline-flex items-center gap-1.5 text-[#25D366] hover:underline"
                   >
-                    <MessageCircle className="w-3 h-3" />
+                    <IconBrandWhatsapp className="w-3.5 h-3.5" />
                     WhatsApp
                   </a>
-                </p>
+                </div>
               </div>
             </div>
           </div>

@@ -3,35 +3,51 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X, Phone, ChevronRight, MessageCircle, Gift } from "lucide-react";
+import { IconMenu2, IconX, IconBrandWhatsapp, IconGift, IconFileText, IconShield, IconArrowRight } from "@tabler/icons-react";
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isClosing, setIsClosing] = useState(false);
 
-  // Prevent body scroll when menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = "hidden";
+      document.body.classList.add("mobile-menu-open");
     } else {
       document.body.style.overflow = "unset";
+      document.body.classList.remove("mobile-menu-open");
     }
     return () => {
       document.body.style.overflow = "unset";
+      document.body.classList.remove("mobile-menu-open");
     };
   }, [isMobileMenuOpen]);
 
   const handleCloseMenu = () => {
-    setIsClosing(true);
-    setTimeout(() => {
-      setIsMobileMenuOpen(false);
-      setIsClosing(false);
-    }, 300); // Match animation duration
+    setIsMobileMenuOpen(false);
   };
 
-  const navLinks = [
-    { href: "#cotizar", label: "Cotizar" },
-    { href: "#coberturas", label: "Coberturas" },
+  const menuItems = [
+    { 
+      href: "#cotizar", 
+      label: "Cotizar seguro", 
+      description: "Compará precios en minutos",
+      icon: IconFileText,
+      color: "bg-blue-500"
+    },
+    { 
+      href: "#coberturas", 
+      label: "Coberturas", 
+      description: "Auto, hogar, vida y más",
+      icon: IconShield,
+      color: "bg-emerald-500"
+    },
+    { 
+      href: "/beneficios", 
+      label: "Beneficios", 
+      description: "Descuentos para clientes",
+      icon: IconGift,
+      color: "bg-amber-500"
+    },
   ];
 
   return (
@@ -40,28 +56,8 @@ export function Navbar() {
         <div className="mt-3">
           <div className="container mx-auto px-4 pb-3">
             <div className="flex items-center justify-between h-16 md:h-20">
-              {/* Mobile Menu Button - Left on mobile, hidden on desktop */}
-              <button
-                onClick={() => {
-                  if (isMobileMenuOpen) {
-                    handleCloseMenu();
-                  } else {
-                    setIsMobileMenuOpen(true);
-                  }
-                }}
-                className="md:hidden p-2 -ml-2 hover:bg-white/10 rounded-lg transition-colors"
-                aria-label="Toggle menu"
-                aria-expanded={isMobileMenuOpen}
-              >
-                {isMobileMenuOpen ? (
-                  <X className="h-6 w-6 text-white" />
-                ) : (
-                  <Menu className="h-6 w-6 text-white" />
-                )}
-              </button>
-
-              {/* Logo - Right on mobile, left on desktop */}
-              <Link href="/" className="order-first">
+              {/* Logo */}
+              <Link href="/" className="relative z-50">
                 <Image
                   src="/RGB-Blanco-Completo-SVG.svg"
                   alt="Salvis Organización de Seguros"
@@ -75,122 +71,152 @@ export function Navbar() {
 
               {/* Desktop Navigation */}
               <div className="hidden md:flex items-center gap-8">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="text-white/90 hover:text-white font-medium transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                
-                {/* Benefits Link - Public page */}
+                <Link
+                  href="#cotizar"
+                  className="text-white/90 hover:text-white font-medium transition-colors"
+                >
+                  Cotizar
+                </Link>
+                <Link
+                  href="#coberturas"
+                  className="text-white/90 hover:text-white font-medium transition-colors"
+                >
+                  Coberturas
+                </Link>
                 <Link
                   href="/beneficios"
                   className="flex items-center gap-2 text-white/90 hover:text-white font-medium transition-colors"
                 >
-                  <Gift className="h-4 w-4" />
+                  <IconGift className="h-4 w-4" />
                   <span>Beneficios</span>
                 </Link>
-
                 <a
                   href="https://wa.me/5491122464001?text=Hola,%20quiero%20cotizar%20mi%20seguro%20desde%20la%20web."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-white hover:text-white font-medium transition-colors"
                 >
-                  <Phone className="h-4 w-4" />
+                  <IconBrandWhatsapp className="h-4 w-4" />
                   <span>WhatsApp</span>
                 </a>
               </div>
+
+              {/* Mobile Menu Button */}
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="md:hidden relative z-50 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+                aria-label="Toggle menu"
+                aria-expanded={isMobileMenuOpen}
+              >
+                {isMobileMenuOpen ? (
+                  <IconX className="h-5 w-5 text-white" />
+                ) : (
+                  <IconMenu2 className="h-5 w-5 text-white" />
+                )}
+              </button>
             </div>
           </div>
-          {/* Bottom border - full width */}
           <div className="h-px bg-white/15"></div>
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay & Panel */}
-      {isMobileMenuOpen && (
-        <>
-          {/* Backdrop - Below navbar */}
-          <div
-            className={`fixed top-[88px] left-0 right-0 bottom-0 bg-black/60 backdrop-blur-sm z-40 md:hidden transition-opacity duration-200 ${
-              isClosing ? "animate-out fade-out" : "animate-in fade-in"
-            }`}
-            onClick={handleCloseMenu}
-          />
+      {/* Mobile Menu - Full Screen */}
+      <div
+        className={`fixed inset-0 z-40 md:hidden transition-all duration-300 ease-out ${
+          isMobileMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {/* Background with subtle pattern */}
+        <div className="absolute inset-0 bg-[var(--brand-900)]">
+          <div className="absolute inset-0 opacity-[0.03]">
+            <div className="absolute top-20 -right-20 w-80 h-80 bg-white rounded-full blur-3xl" />
+            <div className="absolute bottom-40 -left-20 w-60 h-60 bg-white rounded-full blur-3xl" />
+          </div>
+        </div>
 
-          {/* Menu Panel - Slide from Right, below navbar */}
-          <div
-            className={`fixed top-[88px] right-0 bottom-0 w-[60%] max-w-sm z-40 md:hidden transition-transform duration-300 ease-in-out ${
-              isClosing
-                ? "animate-out slide-out-to-right"
-                : "animate-in slide-in-from-right"
-            }`}
-          >
-            <div className="bg-gradient-to-br from-[#002840] via-[#003552] to-[#004264] h-full overflow-auto shadow-2xl">
-              <div className="px-6 py-8">
-                {/* Navigation Links */}
-                <nav className="space-y-1 mb-4">
-                  {navLinks.map((link, index) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={handleCloseMenu}
-                      className="flex items-center justify-between group py-4 px-4 text-white hover:bg-white/10 rounded-xl transition-all"
-                      style={{
-                        animationDelay: `${index * 50}ms`,
-                      }}
-                    >
-                      <span className="text-lg font-semibold">{link.label}</span>
-                      <ChevronRight className="h-5 w-5 text-white/60 group-hover:text-cyan-300 transition-colors" />
-                    </Link>
-                  ))}
-                </nav>
-
-                {/* Benefits Link */}
-                <Link
-                  href="/beneficios"
+        {/* Content */}
+        <div className="relative h-full flex flex-col pt-28 px-5">
+          {/* Menu Items */}
+          <div className="flex-1 space-y-3">
+            {menuItems.map((item, index) => {
+              const Icon = item.icon;
+              const isExternal = item.href.startsWith("http");
+              const LinkComponent = isExternal ? "a" : Link;
+              
+              return (
+                <LinkComponent
+                  key={item.href}
+                  href={item.href}
                   onClick={handleCloseMenu}
-                  className="flex items-center justify-between group py-4 px-4 text-white bg-gradient-to-r from-cyan-500/20 to-teal-500/20 hover:from-cyan-500/30 hover:to-teal-500/30 rounded-xl transition-all mb-6"
+                  className={`group flex items-center gap-4 p-4 bg-white/5 hover:bg-white/10 rounded-2xl transition-all duration-300 ${
+                    isMobileMenuOpen 
+                      ? "translate-y-0 opacity-100" 
+                      : "translate-y-4 opacity-0"
+                  }`}
+                  style={{ transitionDelay: `${index * 75}ms` }}
+                  {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 >
-                  <div className="flex items-center gap-3">
-                    <Gift className="h-5 w-5 text-cyan-300" />
-                    <span className="text-lg font-semibold">Beneficios</span>
+                  {/* Icon */}
+                  <div className={`w-12 h-12 ${item.color} rounded-xl flex items-center justify-center flex-shrink-0`}>
+                    <Icon className="h-6 w-6 text-white" />
                   </div>
-                  <ChevronRight className="h-5 w-5 text-cyan-300" />
-                </Link>
+                  
+                  {/* Text */}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-white font-semibold text-lg">{item.label}</p>
+                    <p className="text-white/50 text-sm">{item.description}</p>
+                  </div>
+                  
+                  {/* Arrow */}
+                  <IconArrowRight className="h-5 w-5 text-white/30 group-hover:text-white/60 group-hover:translate-x-1 transition-all" />
+                </LinkComponent>
+              );
+            })}
+          </div>
 
-                {/* Divider */}
-                <div className="h-px bg-white/10 mb-6"></div>
+          {/* Bottom Section */}
+          <div
+            className={`pb-8 space-y-4 transition-all duration-300 ${
+              isMobileMenuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+            }`}
+            style={{ transitionDelay: "250ms" }}
+          >
+            {/* WhatsApp CTA */}
+            <a
+              href="https://wa.me/5491122464001?text=Hola,%20quiero%20cotizar%20mi%20seguro%20desde%20la%20web."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-3 w-full bg-[#25D366] hover:bg-[#20BD5A] text-white font-semibold py-4 px-6 rounded-2xl transition-all active:scale-[0.98]"
+            >
+              <IconBrandWhatsapp className="h-6 w-6" />
+              <span className="text-base">Chateá con nosotros</span>
+            </a>
 
-                {/* WhatsApp CTA */}
-                <a
-                  href="https://wa.me/5491122464001?text=Hola,%20quiero%20cotizar%20mi%20seguro%20desde%20la%20web."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-3 w-full bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-[0.98]"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  <span className="text-base">WhatsApp</span>
-                </a>
+            {/* Divider with text */}
+            <div className="flex items-center gap-3 py-2">
+              <div className="flex-1 h-px bg-white/10" />
+              <span className="text-white/40 text-xs uppercase tracking-wider">Contacto</span>
+              <div className="flex-1 h-px bg-white/10" />
+            </div>
 
-                {/* Additional Info */}
-                <div className="mt-8 text-center">
-                  <p className="text-white/70 text-sm">
-                    Atención personalizada
-                  </p>
-                  <p className="text-white/70 text-sm">
-                    Lun a Vie · 9:00 - 18:00hs
-                  </p>
-                </div>
+            {/* Contact Info */}
+            <div className="flex items-center justify-between text-sm">
+              <div>
+                <p className="text-white/40">Horario de atención</p>
+                <p className="text-white/70">Lun a Vie · 9:00 - 18:00</p>
               </div>
+              <a 
+                href="tel:+5491122464001" 
+                className="text-white/70 hover:text-white bg-white/5 hover:bg-white/10 px-4 py-2 rounded-lg transition-colors"
+              >
+                Llamar
+              </a>
             </div>
           </div>
-        </>
-      )}
+        </div>
+      </div>
     </>
   );
 }

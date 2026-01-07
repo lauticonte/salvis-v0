@@ -85,6 +85,44 @@ export interface Database {
           updated_at?: string;
         };
       };
+      quotes: {
+        Row: {
+          id: string;
+          name: string;
+          email: string;
+          phone: string;
+          insurance_type: string;
+          location: string | null;
+          message: string | null;
+          status: "pending" | "contacted" | "completed" | "cancelled";
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          email: string;
+          phone: string;
+          insurance_type: string;
+          location?: string | null;
+          message?: string | null;
+          status?: "pending" | "contacted" | "completed" | "cancelled";
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          email?: string;
+          phone?: string;
+          insurance_type?: string;
+          location?: string | null;
+          message?: string | null;
+          status?: "pending" | "contacted" | "completed" | "cancelled";
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
     };
     Views: {
       [_ in never]: never;
@@ -102,4 +140,7 @@ export type Benefit = Database["public"]["Tables"]["benefits"]["Row"];
 export type BenefitInsert = Database["public"]["Tables"]["benefits"]["Insert"];
 export type BenefitUpdate = Database["public"]["Tables"]["benefits"]["Update"];
 export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
+export type Quote = Database["public"]["Tables"]["quotes"]["Row"];
+export type QuoteInsert = Database["public"]["Tables"]["quotes"]["Insert"];
+export type QuoteUpdate = Database["public"]["Tables"]["quotes"]["Update"];
 

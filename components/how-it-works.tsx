@@ -1,25 +1,25 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { FileText, MessageCircle, CheckCircle } from "lucide-react"
+import { IconFileText, IconBrandWhatsapp, IconCircleCheck } from "@tabler/icons-react"
 
 export function HowItWorks() {
   const steps = [
     {
       number: "01",
-      icon: FileText,
+      icon: IconFileText,
       title: "Completás el formulario",
       description: "Contanos qué tipo de seguro necesitás y algunos datos básicos. Solo te tomará 2 minutos.",
     },
     {
       number: "02",
-      icon: MessageCircle,
+      icon: IconBrandWhatsapp,
       title: "Te contactamos por WhatsApp",
       description: "Nuestro equipo se comunica con vos para entender mejor tus necesidades y responder tus dudas.",
     },
     {
       number: "03",
-      icon: CheckCircle,
+      icon: IconCircleCheck,
       title: "Te enviamos opciones y precio",
       description: "Recibís las mejores cotizaciones de múltiples aseguradoras para que elijas la que más te convenga.",
     },

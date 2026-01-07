@@ -1,7 +1,7 @@
 import { LoginForm } from "@/components/auth/login-form";
 import Image from "next/image";
 import Link from "next/link";
-import { Shield } from "lucide-react";
+import { IconShield } from "@tabler/icons-react";
 
 export default function AdminLoginPage() {
   return (
@@ -26,7 +26,7 @@ export default function AdminLoginPage() {
             {/* Icon */}
             <div className="flex justify-center mb-6">
               <div className="w-16 h-16 bg-gradient-to-br from-slate-700 to-slate-900 rounded-2xl flex items-center justify-center shadow-lg">
-                <Shield className="h-8 w-8 text-white" />
+                <IconShield className="h-8 w-8 text-white" />
               </div>
             </div>
 

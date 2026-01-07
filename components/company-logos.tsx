@@ -1,48 +1,59 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+import Image from "next/image"
+
+const companies = [
+  { name: "Prevención ART", logo: "/logos/prevencionart.svg" },
+  { name: "Sancor Seguros", logo: "/logos/sancor.png" },
+  { name: "San Cristóbal", logo: "/logos/sancristobal.png" },
+  { name: "Swiss Medical", logo: "/logos/swiss.svg" },
+  { name: "Experta", logo: "/logos/experta.svg" },
+  { name: "Experta ART", logo: "/logos/experta-art.svg" },
+  { name: "Holando Seguros", logo: "/logos/holando.png" },
+  { name: "Federación Patronal", logo: "/logos/fedpat.png" },
+  { name: "Premiar Seguros", logo: "/logos/premiar.png" },
+]
 
 export function CompanyLogos() {
-  const companies = [
-    "Allianz",
-    "Zurich",
-    "Sancor Seguros",
-    "La Caja",
-    "Federación Patronal",
-    "Mercantil Andina",
-    "Río Uruguay",
-    "Berkley",
-    "Galicia Seguros",
-    "San Cristóbal",
-    "Provincia Seguros",
-    "Mapfre",
-  ]
-
-  const scrollRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [isPaused, setIsPaused] = useState(false)
+  const positionRef = useRef(0)
+  const rafRef = useRef<number>(0)
 
   useEffect(() => {
-    const scrollContainer = scrollRef.current
-    if (!scrollContainer) return
+    const track = trackRef.current
+    if (!track) return
 
-    let scrollAmount = 0
-    const scrollSpeed = 0.5
+    const speed = 0.5 // pixels per frame
 
-    const scroll = () => {
-      scrollAmount += scrollSpeed
-      if (scrollContainer) {
-        scrollContainer.scrollLeft = scrollAmount
+    const animate = () => {
+      if (!isPaused && track) {
+        positionRef.current -= speed
 
-        // Reset when reaching the end
-        if (scrollAmount >= scrollContainer.scrollWidth / 2) {
-          scrollAmount = 0
+        // Get width of one set of logos
+        const singleSetWidth = track.scrollWidth / 2
+
+        // Reset position seamlessly when first set is fully scrolled
+        if (Math.abs(positionRef.current) >= singleSetWidth) {
+          positionRef.current = 0
         }
+
+        // Use translate3d for GPU acceleration
+        track.style.transform = `translate3d(${positionRef.current}px, 0, 0)`
       }
+
+      rafRef.current = requestAnimationFrame(animate)
     }
 
-    const intervalId = setInterval(scroll, 20)
+    rafRef.current = requestAnimationFrame(animate)
 
-    return () => clearInterval(intervalId)
-  }, [])
+    return () => {
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current)
+      }
+    }
+  }, [isPaused])
 
   return (
     <section className="py-10 bg-white overflow-hidden">
@@ -53,17 +64,48 @@ export function CompanyLogos() {
           </p>
           <div className="w-12 h-1 bg-[var(--brand-900)] mx-auto rounded-full" />
         </div>
+      </div>
 
-        <div ref={scrollRef} className="flex gap-8 overflow-x-hidden" style={{ scrollBehavior: "auto" }}>
-          {/* Duplicate companies array for seamless loop */}
-          {[...companies, ...companies].map((company, index) => (
+      {/* Carousel container */}
+      <div 
+        className="relative w-full overflow-hidden"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        {/* Animated track */}
+        <div 
+          ref={trackRef}
+          className="flex items-center gap-16 will-change-transform"
+          style={{ transform: "translate3d(0, 0, 0)" }}
+        >
+          {/* First set */}
+          {companies.map((company, index) => (
             <div
-              key={index}
-              className="flex-shrink-0 w-40 h-24 rounded-xl transition-all duration-300 flex items-center justify-center border-none hover:border-[var(--brand-300)] group"
+              key={`first-${index}`}
+              className="flex-shrink-0 relative w-36 h-16 grayscale hover:grayscale-0 transition-[filter] duration-300"
             >
-              <div className="text-[var(--text-700)] font-semibold text-sm text-center px-4 group-hover:text-[var(--brand-900)] transition-colors">
-                {company}
-              </div>
+              <Image
+                src={company.logo}
+                alt={`Logo de ${company.name}`}
+                fill
+                sizes="144px"
+                className="object-contain"
+              />
+            </div>
+          ))}
+          {/* Duplicate set for seamless loop */}
+          {companies.map((company, index) => (
+            <div
+              key={`second-${index}`}
+              className="flex-shrink-0 relative w-36 h-16 grayscale hover:grayscale-0 transition-[filter] duration-300"
+            >
+              <Image
+                src={company.logo}
+                alt={`Logo de ${company.name}`}
+                fill
+                sizes="144px"
+                className="object-contain"
+              />
             </div>
           ))}
         </div>

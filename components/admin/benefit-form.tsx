@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, Save, ArrowLeft } from "lucide-react";
+import { IconLoader2, IconDeviceFloppy, IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
 import { ImageUpload } from "@/components/admin/image-upload";
 import type { Benefit } from "@/lib/supabase/types";
@@ -319,7 +319,7 @@ export function BenefitForm({ benefit }: BenefitFormProps) {
       <div className="flex items-center justify-between pt-6 border-t">
         <Link href="/admin/beneficios">
           <Button type="button" variant="outline">
-            <ArrowLeft className="h-4 w-4 mr-2" />
+            <IconArrowLeft className="h-4 w-4 mr-2" />
             Cancelar
           </Button>
         </Link>
@@ -331,12 +331,12 @@ export function BenefitForm({ benefit }: BenefitFormProps) {
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              <IconLoader2 className="h-4 w-4 mr-2 animate-spin" />
               Guardando...
             </>
           ) : (
             <>
-              <Save className="h-4 w-4 mr-2" />
+              <IconDeviceFloppy className="h-4 w-4 mr-2" />
               {benefit ? "Guardar cambios" : "Crear beneficio"}
             </>
           )}

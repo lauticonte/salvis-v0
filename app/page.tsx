@@ -13,7 +13,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button"
 
 export default function Home() {
   return (
-    <>
+    <div className="animate-page-in">
       <Navbar />
       <main>
         <HeroVariantA />
@@ -27,6 +27,6 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppButton />
-    </>
+    </div>
   )
 }

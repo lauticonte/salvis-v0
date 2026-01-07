@@ -3,16 +3,15 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import {
-  Gift,
-  Calendar,
-  Percent,
-  ChevronDown,
-  ChevronUp,
-  Building2,
-} from "lucide-react";
+  IconCalendar,
+  IconChevronDown,
+  IconChevronUp,
+  IconMapPin,
+  IconGift,
+} from "@tabler/icons-react";
 import type { Benefit } from "@/lib/supabase/types";
+import { categoryColors } from "./benefits-grid";
 
 interface BenefitCardProps {
   benefit: Benefit;
@@ -25,85 +24,99 @@ export function BenefitCard({ benefit }: BenefitCardProps) {
     ? new Date(benefit.valid_until) < new Date()
     : false;
 
+  const colors = categoryColors[benefit.category] || categoryColors.default;
+
   return (
-    <Card className="group overflow-hidden bg-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-      {/* Image or Gradient Header */}
-      <div className="relative h-48 overflow-hidden">
+    <Card className={`group overflow-hidden bg-white border-2 border-gray-200 hover:border-[var(--brand-900)] transition-all duration-300 hover:shadow-xl ${isExpired ? 'opacity-60' : ''}`}>
+      {/* Header with gradient based on category */}
+      <div className={`relative h-36 bg-gradient-to-br ${colors.accent} overflow-hidden`}>
+        {/* Decorative circle */}
+        <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+        
         {benefit.image_url ? (
           <Image
             src={benefit.image_url}
             alt={benefit.title}
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            className="object-cover mix-blend-overlay opacity-30"
           />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 flex items-center justify-center">
-            <Gift className="h-16 w-16 text-white/80" />
-          </div>
-        )}
+        ) : null}
 
-        {/* Discount Badge */}
-        {benefit.discount_percentage && (
-          <div className="absolute top-4 right-4 bg-gradient-to-r from-orange-500 to-red-500 text-white px-3 py-1.5 rounded-full text-sm font-bold shadow-lg flex items-center gap-1">
-            <Percent className="h-4 w-4" />
-            {benefit.discount_percentage}% OFF
+        {/* Content overlay */}
+        <div className="absolute inset-0 p-4 flex flex-col justify-between">
+          {/* Top row: discount badge */}
+          <div className="flex justify-end">
+            {benefit.discount_percentage && (
+              <div className="bg-white text-gray-900 px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                {benefit.discount_percentage}% dto.
+              </div>
+            )}
           </div>
-        )}
-
-        {/* Category Badge */}
-        <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-gray-700 px-3 py-1 rounded-full text-xs font-medium">
-          {benefit.category}
+          
+          {/* Bottom row: partner logo or icon */}
+          <div className="flex items-end justify-between">
+            {benefit.partner_logo_url ? (
+              <div className="w-12 h-12 bg-white rounded-xl p-2 shadow-lg">
+                <Image
+                  src={benefit.partner_logo_url}
+                  alt={benefit.partner_name || ""}
+                  width={40}
+                  height={40}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+            ) : (
+              <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                <IconGift className="w-6 h-6 text-white" />
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Expired Overlay */}
+        {/* Expired overlay */}
         {isExpired && (
-          <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-            <span className="text-white font-bold text-lg">Expirado</span>
+          <div className="absolute inset-0 bg-gray-900/60 flex items-center justify-center">
+            <span className="bg-white text-gray-900 px-4 py-2 rounded-full text-sm font-semibold">
+              Beneficio vencido
+            </span>
           </div>
         )}
       </div>
 
-      <CardContent className="p-6">
-        {/* Partner Info */}
-        {benefit.partner_name && (
-          <div className="flex items-center gap-2 mb-3">
-            {benefit.partner_logo_url ? (
-              <Image
-                src={benefit.partner_logo_url}
-                alt={benefit.partner_name}
-                width={24}
-                height={24}
-                className="rounded"
-              />
-            ) : (
-              <Building2 className="h-5 w-5 text-gray-400" />
-            )}
-            <span className="text-sm text-gray-500 font-medium">
-              {benefit.partner_name}
-            </span>
-          </div>
-        )}
+      <CardContent className="p-5">
+        {/* Category pill */}
+        <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${colors.text} bg-gray-100 px-2.5 py-1 rounded-full mb-3`}>
+          <span className={`w-1.5 h-1.5 rounded-full ${colors.bg}`} />
+          {benefit.category}
+        </span>
 
         {/* Title */}
-        <h3 className="text-xl font-bold text-gray-900 mb-2 line-clamp-2">
+        <h3 className="text-lg font-bold text-[var(--text-900)] mb-1.5 line-clamp-2 group-hover:text-[var(--brand-900)] transition-colors">
           {benefit.title}
         </h3>
 
+        {/* Partner */}
+        {benefit.partner_name && (
+          <p className="text-sm text-[var(--text-500)] mb-2 flex items-center gap-1.5">
+            <IconMapPin className="h-4 w-4 flex-shrink-0" />
+            <span className="truncate">{benefit.partner_name}</span>
+          </p>
+        )}
+
         {/* Description */}
-        <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+        <p className="text-sm text-[var(--text-600)] mb-4 line-clamp-2 leading-relaxed">
           {benefit.description}
         </p>
 
         {/* Valid Until */}
         {benefit.valid_until && !isExpired && (
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-4">
-            <Calendar className="h-4 w-4" />
+          <div className="flex items-center gap-2 text-xs text-[var(--text-500)] mb-4 bg-gray-50 px-3 py-2 rounded-lg">
+            <IconCalendar className="h-4 w-4" />
             <span>
               Válido hasta{" "}
               {new Date(benefit.valid_until).toLocaleDateString("es-AR", {
                 day: "numeric",
                 month: "long",
-                year: "numeric",
               })}
             </span>
           </div>
@@ -111,23 +124,21 @@ export function BenefitCard({ benefit }: BenefitCardProps) {
 
         {/* Terms & Conditions */}
         {benefit.terms_and_conditions && (
-          <div className="border-t pt-4">
-            <Button
-              variant="ghost"
-              size="sm"
+          <div className="border-t border-gray-100 pt-4">
+            <button
               onClick={() => setShowTerms(!showTerms)}
-              className="w-full justify-between text-gray-500 hover:text-gray-700 p-0 h-auto"
+              className="flex items-center justify-between w-full text-xs text-[var(--text-500)] hover:text-[var(--brand-900)] transition-colors"
             >
-              <span className="text-xs">Términos y condiciones</span>
+              <span className="font-medium">Condiciones del beneficio</span>
               {showTerms ? (
-                <ChevronUp className="h-4 w-4" />
+                <IconChevronUp className="h-4 w-4" />
               ) : (
-                <ChevronDown className="h-4 w-4" />
+                <IconChevronDown className="h-4 w-4" />
               )}
-            </Button>
+            </button>
 
             {showTerms && (
-              <p className="text-xs text-gray-400 mt-2 leading-relaxed">
+              <p className="text-xs text-[var(--text-500)] mt-3 leading-relaxed bg-gray-50 p-3 rounded-lg">
                 {benefit.terms_and_conditions}
               </p>
             )}
@@ -137,4 +148,3 @@ export function BenefitCard({ benefit }: BenefitCardProps) {
     </Card>
   );
 }
-
