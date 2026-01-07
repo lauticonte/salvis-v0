@@ -28,22 +28,35 @@ export function BenefitCard({ benefit }: BenefitCardProps) {
 
   return (
     <Card className={`group overflow-hidden bg-white border-2 border-gray-200 hover:border-[var(--brand-900)] transition-all duration-300 hover:shadow-xl ${isExpired ? 'opacity-60' : ''}`}>
-      {/* Header with gradient based on category */}
-      <div className={`relative h-36 bg-gradient-to-br ${colors.accent} overflow-hidden`}>
+      {/* Header with image */}
+      <div className={`relative bg-gradient-to-br ${colors.accent} overflow-hidden`}>
         {/* Decorative circle */}
-        <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 z-10" />
         
         {benefit.image_url ? (
-          <Image
-            src={benefit.image_url}
-            alt={benefit.title}
-            fill
-            className="object-cover mix-blend-overlay opacity-30"
-          />
-        ) : null}
+          <div className="relative w-full min-h-[180px]">
+            <Image
+              src={benefit.image_url}
+              alt={benefit.title}
+              width={800}
+              height={600}
+              className="w-full h-auto object-contain"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+          </div>
+        ) : (
+          <div className="h-[180px] flex items-center justify-center">
+            <div className="text-center">
+              <div className="w-20 h-20 mx-auto bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-3">
+                <IconGift className="w-10 h-10 text-white" />
+              </div>
+              <p className="text-white/80 text-sm font-medium">Beneficio exclusivo</p>
+            </div>
+          </div>
+        )}
 
         {/* Content overlay */}
-        <div className="absolute inset-0 p-4 flex flex-col justify-between">
+        <div className="absolute inset-0 p-4 flex flex-col justify-between pointer-events-none">
           {/* Top row: discount badge */}
           <div className="flex justify-end">
             {benefit.discount_percentage && (
