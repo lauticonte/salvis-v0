@@ -28,7 +28,7 @@ export function Footer() {
       <div className="relative container mx-auto px-4">
         {/* Main Footer Content */}
         <div className="pt-12 md:pt-16 pb-10 md:pb-12">
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 md:gap-10 lg:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-x-2 gap-y-10 md:gap-10 lg:gap-8">
             {/* Brand + Description */}
             <div className="col-span-2 md:col-span-2 lg:col-span-4">
               <Image
@@ -76,7 +76,7 @@ export function Footer() {
 
             {/* Contact */}
             <div className="col-span-2 md:col-span-1 lg:col-span-3">
-              <h3 className="font-semibold text-sm uppercase tracking-wider text-white/90 mb-5">
+              <h3 className="font-semibold text-sm uppercase tracking-wider text-white/90 mb-3">
                 Contacto
               </h3>
               <div className="space-y-3.5 text-sm">
@@ -105,9 +105,9 @@ export function Footer() {
             </div>
 
             {/* Enlaces */}
-            <div className="col-span-1 lg:col-span-2">
-              <h3 className="font-semibold text-sm uppercase tracking-wider text-white/90 mb-5">
-                Links de interés
+            <div className="col-span-1 lg:col-span-2 max-w-[120px] md:max-w-none">
+              <h3 className="font-semibold text-sm uppercase tracking-wider text-white/90 mb-3">
+                Links útiles
               </h3>
               <nav aria-label="Enlaces rápidos">
                 <ul className="space-y-3 text-sm">
@@ -127,7 +127,7 @@ export function Footer() {
 
             {/* Legal */}
             <div className="col-span-1 lg:col-span-2">
-              <h3 className="font-semibold text-sm uppercase tracking-wider text-white/90 mb-5">
+              <h3 className="font-semibold text-sm uppercase tracking-wider text-white/90 mb-3">
                 Legal
               </h3>
               <nav aria-label="Enlaces legales">
@@ -139,10 +139,13 @@ export function Footer() {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-white/70 hover:text-white transition-colors rounded focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-[var(--brand-900)]"
+                          className="text-white/70 hover:text-white transition-colors rounded focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-[var(--brand-900)]"
                         >
-                          {link.label}
-                          <IconExternalLink className="h-3 w-3" />
+                          {link.label.split(' ').slice(0, -1).join(' ')}{' '}
+                          <span className="whitespace-nowrap">
+                            {link.label.split(' ').slice(-1)[0]}
+                            <IconExternalLink className="h-3 w-3 inline-block ml-1 relative -top-px" />
+                          </span>
                         </a>
                       ) : (
                         <Link

@@ -25,7 +25,7 @@ export function CompanyLogos() {
     const track = trackRef.current
     if (!track) return
 
-    const speed = 0.5 // pixels per frame
+    const speed = 0.8 // pixels per frame
 
     const animate = () => {
       if (!isPaused && track) {

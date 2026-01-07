@@ -76,7 +76,7 @@ export const siteConfig = {
     legal: [
       { label: "Política de Privacidad", href: "/legal/privacidad" },
       { label: "Términos y Condiciones", href: "/legal/terminos" },
-      { label: "Defensa del Consumidor", href: "https://www.argentina.gob.ar/economia/industria-y-comercio/defensadelconsumidor", external: true },
+      { label: "Defensa al Consumidor", href: "https://www.argentina.gob.ar/economia/industria-y-comercio/defensadelconsumidor", external: true },
     ],
   },
 } as const

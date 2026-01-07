@@ -8,6 +8,7 @@ import { Testimonials } from "@/components/testimonials"
 import { FAQ } from "@/components/faq"
 import { QuoteForm } from "@/components/quote-form"
 import { FinalCTA } from "@/components/final-cta"
+import { TrustedClients } from "@/components/trusted-clients"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 
@@ -24,6 +25,7 @@ export default function Home() {
         <FAQ />
         <QuoteForm />
         <FinalCTA />
+        <TrustedClients />
       </main>
       <Footer />
       <WhatsAppButton />

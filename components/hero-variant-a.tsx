@@ -126,7 +126,7 @@ export function HeroVariantA() {
       
       {/* Patrón de rayas diagonales */}
       <div 
-        className="absolute inset-0 opacity-[0.035]"
+        className="absolute inset-0 opacity-[0.05]"
         style={{
           backgroundImage: `repeating-linear-gradient(
             -45deg,
