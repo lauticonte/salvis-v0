@@ -13,8 +13,8 @@ export default function TerminosPage() {
         Términos y Condiciones
       </h1>
 
-      <p className="text-white/60 text-sm mb-8">
-        Última actualización: [FECHA - COMPLETAR]
+      <p className="text-[var(--text-600)] text-sm mb-8">
+        Última actualización: 7/01/2026
       </p>
 
       <section className="space-y-6">

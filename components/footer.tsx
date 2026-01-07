@@ -107,7 +107,7 @@ export function Footer() {
             {/* Enlaces */}
             <div className="col-span-1 lg:col-span-2">
               <h3 className="font-semibold text-sm uppercase tracking-wider text-white/90 mb-5">
-                Enlaces
+                Links de interés
               </h3>
               <nav aria-label="Enlaces rápidos">
                 <ul className="space-y-3 text-sm">
@@ -134,12 +134,24 @@ export function Footer() {
                 <ul className="space-y-3 text-sm">
                   {siteConfig.footerNav.legal.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="inline-block text-white/70 hover:text-white transition-colors rounded focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-[var(--brand-900)]"
-                      >
-                        {link.label}
-                      </Link>
+                      {'external' in link && link.external ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-white/70 hover:text-white transition-colors rounded focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-[var(--brand-900)]"
+                        >
+                          {link.label}
+                          <IconExternalLink className="h-3 w-3" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="inline-block text-white/70 hover:text-white transition-colors rounded focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-[var(--brand-900)]"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -157,9 +169,9 @@ export function Footer() {
           <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-10 lg:gap-8">
             {/* Datos legales */}
             <div className="col-span-1 md:col-span-1 lg:col-span-4 space-y-3">
-              <div className="flex items-center gap-2 text-white/90 text-sm font-semibold uppercase tracking-wider mb-4">
-                <IconId className="h-4 w-4 text-white/60 flex-shrink-0" />
-                <span>{siteConfig.legal.tipoEntidad}</span>
+              <div className="flex items-start gap-2 text-white/90 text-sm font-semibold uppercase tracking-wider mb-4">
+                <IconId className="h-4 w-4 text-white/60 flex-shrink-0 mt-0.5" />
+                <span className="whitespace-pre-line">{siteConfig.legal.tipoEntidad}</span>
               </div>
               <div className="text-xs text-white/60 leading-relaxed space-y-2">
                 <p className="flex flex-col sm:flex-row sm:items-start gap-1">
@@ -188,9 +200,9 @@ export function Footer() {
 
             {/* Atención al Asegurado - EN EL MEDIO */}
             <div className="col-span-1 md:col-span-1 lg:col-span-4 space-y-3">
-              <h3 className="font-semibold text-sm uppercase tracking-wider text-white/90 mb-4 flex items-center gap-2">
-                <IconShieldCheck className="h-4 w-4 text-white/60" />
-                <span>Atención al Asegurado</span>
+              <h3 className="font-semibold text-sm uppercase tracking-wider text-white/90 mb-4 flex items-start gap-2">
+                <IconShieldCheck className="h-4 w-4 text-white/60 mt-0.5 flex-shrink-0" />
+                <span className="whitespace-pre-line">Servicio de Atención <br /> al Asegurado</span>
               </h3>
               <div className="space-y-3 text-sm text-white/70">
                 <div>

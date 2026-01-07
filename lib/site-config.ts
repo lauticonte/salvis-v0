@@ -15,7 +15,7 @@ export const siteConfig = {
     cuit: "[XX-XXXXXXXX-X]",
     domicilioLegal: "[DOMICILIO LEGAL - COMPLETAR]",
     matriculaSSN: "[MATRÍCULA SSN - COMPLETAR]",
-    tipoEntidad: "Productor Asesor de Seguros",
+    tipoEntidad: "Productores Asesores\n de Seguros",
   },
 
   // Servicio de Atención al Asegurado (SAA) - (COMPLETAR)
@@ -30,7 +30,7 @@ export const siteConfig = {
     },
     contacto: {
       telefono: "+54 9 11 2246-4001",
-      email: "reclamos@salvis.ar",
+      email: "atencion@salvis.ar",
       // Alternativa: link a formulario interno
       // formularioUrl: "/reclamos",
     },
@@ -76,7 +76,7 @@ export const siteConfig = {
     legal: [
       { label: "Política de Privacidad", href: "/legal/privacidad" },
       { label: "Términos y Condiciones", href: "/legal/terminos" },
-      { label: "Defensa del Consumidor", href: "/legal/defensa-del-consumidor" },
+      { label: "Defensa del Consumidor", href: "https://www.argentina.gob.ar/economia/industria-y-comercio/defensadelconsumidor", external: true },
     ],
   },
 } as const
