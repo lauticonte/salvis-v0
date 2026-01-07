@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,7 +13,6 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
-  const router = useRouter();
   const supabase = createClient();
 
   const [email, setEmail] = useState("");
@@ -52,6 +50,44 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
             );
           }
         }
+
+        // Wait for session to be established and cookies to be set
+        // This is important for production environments
+        let sessionEstablished = false;
+        const { data: { subscription } } = supabase.auth.onAuthStateChange(
+          (event) => {
+            if (event === "SIGNED_IN") {
+              sessionEstablished = true;
+              subscription.unsubscribe();
+            }
+          }
+        );
+
+        // Wait a bit for the session to be established
+        // Check session status directly as well
+        const maxWaitTime = 2000;
+        const checkInterval = 100;
+        let waited = 0;
+
+        while (waited < maxWaitTime && !sessionEstablished) {
+          const { data: { session } } = await supabase.auth.getSession();
+          if (session) {
+            sessionEstablished = true;
+            break;
+          }
+          await new Promise((resolve) => setTimeout(resolve, checkInterval));
+          waited += checkInterval;
+        }
+
+        subscription.unsubscribe();
+
+        // Small additional delay to ensure cookies are set
+        await new Promise((resolve) => setTimeout(resolve, 200));
+
+        // Use window.location.href instead of router.push to ensure full page reload
+        // This ensures cookies are properly set in production
+        const redirectPath = redirectTo || (isAdmin ? "/admin" : "/beneficios");
+        window.location.href = redirectPath;
       } else {
         const { error } = await supabase.auth.signUp({
           email,
@@ -72,14 +108,10 @@ export function LoginForm({ redirectTo, isAdmin = false }: LoginFormProps) {
         setIsLoading(false);
         return;
       }
-
-      router.push(redirectTo || (isAdmin ? "/admin" : "/beneficios"));
-      router.refresh();
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Ocurrió un error inesperado"
       );
-    } finally {
       setIsLoading(false);
     }
   };
