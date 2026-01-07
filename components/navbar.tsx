@@ -35,7 +35,7 @@ export function Navbar() {
       color: "bg-blue-500"
     },
     { 
-      href: "#coberturas", 
+      href: "#productos", 
       label: "Coberturas", 
       description: "Auto, hogar, vida y más",
       icon: IconShield,
@@ -78,7 +78,7 @@ export function Navbar() {
                   Cotizar
                 </Link>
                 <Link
-                  href="#coberturas"
+                  href="#productos"
                   className="text-white/90 hover:text-white font-medium transition-colors"
                 >
                   Coberturas
