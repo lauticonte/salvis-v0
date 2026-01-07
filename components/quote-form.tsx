@@ -172,42 +172,6 @@ export function QuoteForm() {
           {/* Form Card */}
           <Card className="border-2 border-gray-200 shadow-2xl overflow-hidden bg-white">
             <CardContent className="p-6 md:p-10">
-              {/* Success Message */}
-              {submitStatus === "success" && (
-                <Alert className="mb-8 border-[var(--success)] bg-[var(--success)]/10">
-                  <IconCircleCheck className="h-5 w-5 text-[var(--success)]" />
-                  <AlertDescription className="text-[var(--text-900)]">
-                    <strong className="text-lg">¡Gracias por tu consulta!</strong>
-                    <p className="mt-2">
-                      Recibimos tu solicitud correctamente. Nos comunicaremos con vos por WhatsApp en las próximas horas.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-3 mt-4">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => setSubmitStatus("idle")}
-                        className="border-[var(--brand-900)] text-[var(--brand-900)] hover:bg-[var(--brand-900)] hover:text-white"
-                      >
-                        Enviar otra consulta
-                      </Button>
-                      <Button
-                        size="sm"
-                        asChild
-                        className="bg-[var(--success)] hover:bg-[var(--success)]/90 text-white"
-                      >
-                        <a
-                          href="https://wa.me/5491122464001?text=Hola,%20acabo%20de%20completar%20el%20formulario%20de%20cotización."
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Seguir en WhatsApp
-                        </a>
-                      </Button>
-                    </div>
-                  </AlertDescription>
-                </Alert>
-              )}
-
               {/* Error Summary */}
               {Object.keys(errors).length > 0 && submitStatus !== "success" && (
                 <Alert className="mb-8 border-[var(--danger)] bg-[var(--danger)]/10">
@@ -470,7 +434,7 @@ export function QuoteForm() {
                 <Button
                   type="submit"
                   size="lg"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || submitStatus === "success"}
                   className="w-full bg-gradient-to-r from-[var(--brand-700)] to-[var(--brand-600)] hover:from-[var(--brand-800)] hover:to-[var(--brand-600)] text-white font-semibold text-base h-14 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                   {isSubmitting ? (
@@ -485,6 +449,43 @@ export function QuoteForm() {
                     </>
                   )}
                 </Button>
+
+                {/* Success Message - Debajo del botón para que sea visible */}
+                {submitStatus === "success" && (
+                  <Alert className="mt-6 border-[var(--success)] bg-[var(--success)]/10">
+                    <IconCircleCheck className="h-5 w-5 text-[var(--success)]" />
+                    <AlertDescription className="text-[var(--text-900)]">
+                      <strong className="text-lg">¡Gracias por tu consulta!</strong>
+                      <p className="mt-2">
+                        Recibimos tu solicitud correctamente. Nos comunicaremos con vos por WhatsApp en las próximas horas.
+                      </p>
+                      <div className="flex flex-col sm:flex-row gap-3 mt-4">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setSubmitStatus("idle")}
+                          className="border-[var(--brand-900)] text-[var(--brand-900)] hover:bg-[var(--brand-900)] hover:text-white"
+                        >
+                          Enviar otra consulta
+                        </Button>
+                        <Button
+                          size="sm"
+                          asChild
+                          className="bg-[var(--success)] hover:bg-[var(--success)]/90 text-white"
+                        >
+                          <a
+                            href="https://wa.me/5491122464001?text=Hola,%20acabo%20de%20completar%20el%20formulario%20de%20cotización."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Seguir en WhatsApp
+                          </a>
+                        </Button>
+                      </div>
+                    </AlertDescription>
+                  </Alert>
+                )}
               </form>
             </CardContent>
           </Card>

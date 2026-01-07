@@ -20,6 +20,7 @@ import {
   IconCheck,
   IconClock,
   IconX,
+  IconRefresh,
 } from "@tabler/icons-react";
 import type { Quote } from "@/lib/supabase/types";
 
@@ -71,6 +72,28 @@ export function QuotesTable({
   const [quotes, setQuotes] = useState(initialQuotes);
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState(initialStatusFilter);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const refreshQuotes = async () => {
+    setIsRefreshing(true);
+    
+    // Construir query basado en filtro actual
+    let query = supabase.from("quotes").select("*");
+    if (statusFilter !== "all") {
+      query = query.eq("status", statusFilter);
+    }
+    
+    const { data, error } = await query.order("created_at", { ascending: false });
+    
+    if (!error && data) {
+      setQuotes(data);
+    }
+    
+    // También refrescar los datos del servidor (para las estadísticas)
+    router.refresh();
+    
+    setIsRefreshing(false);
+  };
 
   const updateStatus = async (
     id: string,
@@ -173,13 +196,25 @@ export function QuotesTable({
             </SelectContent>
           </Select>
         </div>
-        <div className="text-sm font-medium text-gray-700">
-          {quotes.length} {quotes.length === 1 ? "cotización" : "cotizaciones"}
+        <div className="flex items-center gap-3">
+          <span className="text-sm font-medium text-gray-700">
+            {quotes.length} {quotes.length === 1 ? "cotización" : "cotizaciones"}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={refreshQuotes}
+            disabled={isRefreshing}
+            className="h-9 px-3 border-gray-300 bg-white hover:bg-gray-50 hover:border-gray-400 text-gray-700 hover:text-gray-900 cursor-pointer transition-all"
+          >
+            <IconRefresh className={`h-4 w-4 mr-2 ${isRefreshing ? "animate-spin" : ""}`} />
+            {isRefreshing ? "Actualizando..." : "Actualizar"}
+          </Button>
         </div>
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+      <div className="overflow-x-auto overflow-y-visible rounded-lg border border-gray-200 bg-white">
         <table className="w-full">
           <thead className="bg-gray-50">
             <tr>
@@ -335,17 +370,30 @@ export function QuotesTable({
                         >
                           <IconMail className="h-4 w-4" />
                         </a>
-                        {quote.message && (
+                        <div className="relative group">
                           <button
-                            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
-                            title="Ver mensaje"
-                            onClick={() => {
-                              alert(quote.message);
-                            }}
+                            className={`inline-flex items-center justify-center w-9 h-9 rounded-lg transition-colors ${
+                              quote.message
+                                ? "bg-indigo-500 hover:bg-indigo-600 text-white cursor-pointer"
+                                : "bg-gray-100 text-gray-300 cursor-not-allowed"
+                            }`}
+                            title={quote.message ? "" : "Sin mensaje"}
+                            disabled={!quote.message}
                           >
                             <IconMessage className="h-4 w-4" />
                           </button>
-                        )}
+                          {/* Tooltip con el mensaje - posicionado a la izquierda para no cortarse */}
+                          {quote.message && (
+                            <div className="absolute top-1/2 right-full -translate-y-1/2 mr-3 hidden group-hover:block z-[100]">
+                              <div className="bg-gray-900 text-white text-sm rounded-lg py-3 px-4 w-64 shadow-xl">
+                                <p className="font-semibold text-xs text-gray-400 uppercase tracking-wide mb-2">Mensaje</p>
+                                <p className="whitespace-pre-wrap break-words leading-relaxed">{quote.message}</p>
+                              </div>
+                              {/* Flecha apuntando a la derecha */}
+                              <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2 rotate-45 w-3 h-3 bg-gray-900" />
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </td>

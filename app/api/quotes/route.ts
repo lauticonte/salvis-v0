@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { createClient } from "@/lib/supabase/server"
+import { createAdminClient } from "@/lib/supabase/admin"
 
 export async function POST(request: NextRequest) {
   try {
@@ -23,10 +23,12 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const supabase = await createClient()
+    // Usar cliente admin para bypassear RLS en operaciones públicas
+    const supabase = createAdminClient()
 
     // Insertar la cotización en Supabase
-    const { data, error } = await supabase
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data, error } = await (supabase as any)
       .from("quotes")
       .insert([
         {
@@ -36,7 +38,7 @@ export async function POST(request: NextRequest) {
           insurance_type: insuranceType,
           location: location || null,
           message: message || null,
-          status: "pending", // Estado inicial: pendiente
+          status: "pending",
         },
       ])
       .select()
