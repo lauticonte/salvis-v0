@@ -121,7 +121,6 @@ export function QuoteForm() {
         consent: false,
       })
     } catch (error) {
-      console.error("Error submitting quote:", error)
       setSubmitStatus("error")
       setErrors({
         submit: error instanceof Error ? error.message : "Error al enviar la cotización. Por favor, intentá nuevamente.",

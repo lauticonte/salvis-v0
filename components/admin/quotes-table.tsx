@@ -100,19 +100,36 @@ export function QuotesTable({
     newStatus: "pending" | "contacted" | "completed" | "cancelled"
   ) => {
     setLoadingId(id);
-    const { error } = await supabase
-      .from("quotes")
-      .update({ status: newStatus as Quote["status"] })
-      .eq("id", id);
+    
+    try {
+      const response = await fetch(`/api/quotes/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ status: newStatus }),
+      });
 
-    if (!error) {
-      setQuotes(
-        quotes.map((q) =>
-          q.id === id ? { ...q, status: newStatus as Quote["status"] } : q
-        )
-      );
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || "Error al actualizar el estado");
+      }
+
+      const result = await response.json();
+      
+      if (result.success && result.data) {
+        setQuotes(
+          quotes.map((q) =>
+            q.id === id ? { ...q, status: newStatus as Quote["status"] } : q
+          )
+        );
+      }
+    } catch (error) {
+      // Error silencioso - el usuario puede intentar nuevamente
+      // En producción, considerar integrar un sistema de logging del lado del cliente
+    } finally {
+      setLoadingId(null);
     }
-    setLoadingId(null);
   };
 
   const handleStatusFilterChange = (value: string) => {
