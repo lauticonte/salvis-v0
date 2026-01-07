@@ -292,8 +292,8 @@ export function BenefitForm({ benefit }: BenefitFormProps) {
               {/* Image Upload */}
               <ImageUpload
                 value={imageUrl}
-                onChange={(url) => setValue("image_url", url)}
-                onRemove={() => setValue("image_url", "")}
+                onChange={(url) => setValue("image_url", url, { shouldValidate: true, shouldDirty: true })}
+                onRemove={() => setValue("image_url", "", { shouldValidate: true, shouldDirty: true })}
               />
 
               {/* URL fallback input */}

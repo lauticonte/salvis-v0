@@ -30,8 +30,15 @@ export function AdminSidebar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSignOut = async () => {
-    await signOut();
-    window.location.href = "/";
+    try {
+      await signOut();
+      // Forzar recarga completa para limpiar estado de auth
+      window.location.replace("/");
+    } catch (error) {
+      console.error("Error al cerrar sesión:", error);
+      // Intentar redirigir de todas formas
+      window.location.replace("/");
+    }
   };
 
   const SidebarContent = () => (

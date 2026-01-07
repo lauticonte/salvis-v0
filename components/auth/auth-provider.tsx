@@ -79,9 +79,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [supabase]);
 
   const signOut = async () => {
-    await supabase.auth.signOut();
-    setUser(null);
-    setProfile(null);
+    try {
+      // Limpiar estado local primero
+      setUser(null);
+      setProfile(null);
+      // Cerrar sesión en Supabase (esto elimina las cookies)
+      await supabase.auth.signOut({ scope: 'local' });
+    } catch (error) {
+      console.error("Error during sign out:", error);
+      // Asegurar que el estado local se limpie aunque falle
+      setUser(null);
+      setProfile(null);
+    }
   };
 
   return (
