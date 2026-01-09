@@ -97,10 +97,6 @@ export function Footer() {
                   <IconBrandWhatsapp className="h-4 w-4 text-white/50 group-hover:text-white/80 flex-shrink-0" aria-hidden="true" />
                   <span>{siteConfig.contact.whatsapp.display}</span>
                 </a>
-                <div className="flex items-center gap-2.5 text-white/60">
-                  <IconMapPin className="h-4 w-4 text-white/40 flex-shrink-0" />
-                  <span>{siteConfig.contact.direccion}</span>
-                </div>
               </div>
             </div>
 
@@ -178,15 +174,11 @@ export function Footer() {
               </div>
               <div className="text-xs text-white/60 leading-relaxed space-y-2">
                 <p className="flex flex-col sm:flex-row sm:items-start gap-1">
-                  <span className="text-white/40 font-medium min-w-[100px] sm:min-w-[110px]">Razón Social:</span>
-                  <span className="flex-1">{siteConfig.legal.razonSocial}</span>
-                </p>
-                <p className="flex flex-col sm:flex-row sm:items-start gap-1">
                   <span className="text-white/40 font-medium min-w-[100px] sm:min-w-[110px]">CUIT:</span>
                   <span className="flex-1">{siteConfig.legal.cuit}</span>
                 </p>
                 <p className="flex flex-col sm:flex-row sm:items-start gap-1">
-                  <span className="text-white/40 font-medium min-w-[100px] sm:min-w-[110px]">Matrícula SSN:</span>
+                  <span className="text-white/40 font-medium min-w-[100px] sm:min-w-[110px]">Matrículas SSN:</span>
                   <span className="flex-1">{siteConfig.legal.matriculaSSN}</span>
                 </p>
                 <p className="text-white/50 pt-1">
@@ -241,7 +233,7 @@ export function Footer() {
             <div className="md:hidden h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent col-span-1" />
 
             {/* Leyenda SSN - Derecha */}
-            <div className="col-span-1 md:col-span-1 lg:col-span-3 space-y-3">
+            <div className="col-span-1 md:col-span-1 lg:col-span-4 space-y-3">
               <a
                 href={siteConfig.saa.urlSSN}
                 target="_blank"
@@ -257,7 +249,7 @@ export function Footer() {
                   className="h-8 md:h-10 w-auto opacity-90 hover:opacity-100 transition-opacity"
                 />
               </a>
-              <p className="text-xs text-white/60 leading-relaxed text-justify">
+              <p className="text-xs text-white/60 leading-relaxed text-justify max-w-[330px] ">
                 {siteConfig.saa.leyendaSSN}{" "}
                 <a
                   href={siteConfig.saa.urlSSN}
@@ -279,7 +271,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="py-8 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-white/50 text-center sm:text-left border-t border-white/5">
           <p className="text-white/60">
-            ©Copyright {currentYear}, <a href="https://www.contelautaro.com.ar/" target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'MBF Atom', sans-serif", fontWeight: 'bold' }} className="hover:text-[#624ad9] transition-colors">conte</a>. Todos los derechos reservados.
+            © Copyright {currentYear}, <a href="https://www.contelautaro.com.ar/" target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'MBF Atom', sans-serif", fontWeight: 'bold' }} className="hover:text-[#624ad9] transition-colors">conte</a>. Todos los derechos reservados.
           </p>
         </div>
       </div>

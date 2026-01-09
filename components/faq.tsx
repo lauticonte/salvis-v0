@@ -18,9 +18,9 @@ export function FAQ() {
         "Por WhatsApp o email, como prefieras. Te enviamos todas las opciones con detalles de cobertura y precio para que puedas comparar fácilmente y tomar la mejor decisión.",
     },
     {
-      question: "¿Tiene algún costo el servicio de asesoramiento?",
+      question: "¿Cómo puedo obtener mi documentación?",
       answer:
-        "No, nuestro servicio de asesoramiento es completamente gratuito. Solo pagás el seguro que contrates directamente a la aseguradora.",
+        "Cada compañía cuenta con su propia app o sitio de autogestión donde podés descargar pólizas, credenciales y comprobantes. También podés solicitarla directamente a tu productor y te la enviamos por WhatsApp o email.",
     },
     {
       question: "¿Qué tipos de seguros ofrecen?",
@@ -28,14 +28,14 @@ export function FAQ() {
         "Ofrecemos seguros de auto, hogar, vida, salud, comercio, viajero y más. Trabajamos con coberturas para particulares y empresas.",
     },
     {
-      question: "¿Puedo cambiar mi seguro actual?",
+      question: "¿Qué medios de pago aceptan?",
       answer:
-        "Sí, podemos ayudarte a cambiar tu seguro actual por uno mejor. Analizamos tu póliza vigente y te mostramos opciones más convenientes.",
+        "Aceptamos débito automático por CBU (cuenta bancaria, no CVU) y pago en efectivo mediante cupón de pago. El débito automático es la opción más cómoda para no preocuparte por vencimientos.",
     },
     {
       question: "¿Qué pasa si tengo un siniestro?",
       answer:
-        "Te acompañamos en todo el proceso. Gestionamos tu siniestro con la aseguradora de principio a fin para que sea lo más simple posible.",
+        "Comunicate con Salvis en primera instancia para que iniciemos la gestión. En caso de lesiones personales, llamá de inmediato al 0800 de tu compañía aseguradora. Recordá que tenés 72 horas para comunicar el siniestro a tu productor.",
     },
   ]
 

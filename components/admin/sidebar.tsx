@@ -42,22 +42,22 @@ export function AdminSidebar() {
   };
 
   const SidebarContent = () => (
-    <>
+    <div className="flex flex-col h-full">
       {/* Logo */}
-      <div className="flex h-20 shrink-0 items-center px-6 py-4 mt-2 border-b border-slate-700">
-        <Link href="/admin">
+      <div className="flex items-center justify-center h-20 px-3 border-b border-slate-700/50">
+        <Link href="/admin" className="block">
           <Image
-            src="/RGB-Blanco-Completo-SVG.svg"
+            src="/logo-icon-w.png"
             alt="Salvis"
-            width={1200}
-            height={1800}
-            className="h-16 px-4 mb-4 w-auto"
+            width={120}
+            height={48}
+            className="h-14 w-auto"
           />
         </Link>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-4 py-6 space-y-1">
+      <nav className="flex-1 px-3 py-4 space-y-1">
         {navigation.map((item) => {
           const isActive =
             pathname === item.href ||
@@ -69,54 +69,58 @@ export function AdminSidebar() {
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
               className={cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                "flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all",
                 isActive
-                  ? "bg-cyan-600 text-white"
-                  : "text-slate-300 hover:bg-slate-700 hover:text-white"
+                  ? "bg-cyan-500/90 text-white shadow-sm"
+                  : "text-slate-300 hover:bg-slate-700/70 hover:text-white"
               )}
             >
-              <item.icon className="h-5 w-5" />
-              {item.name}
+              <item.icon className="h-[18px] w-[18px] flex-shrink-0" />
+              <span className="truncate">{item.name}</span>
             </Link>
           );
         })}
       </nav>
 
       {/* Footer */}
-      <div className="border-t border-slate-700 p-4 space-y-3">
-        {/* Link to main site */}
-        <Link
-          href="/"
-          className="flex items-center gap-3 px-3 py-2 text-sm text-slate-400 hover:text-white transition-colors"
-        >
-          <IconHome className="h-5 w-5" />
-          Ver sitio
-        </Link>
-
-        {/* User info */}
+      <div className="border-t border-slate-700/50 p-3">
+        {/* User card */}
         {user && (
-          <div className="flex items-center gap-3 px-3 py-2">
-            <div className="w-8 h-8 bg-slate-600 rounded-full flex items-center justify-center">
-              <IconUser className="h-4 w-4 text-slate-300" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm text-white truncate">{user.email}</p>
-              <p className="text-xs text-slate-400">Administrador</p>
+          <div className="mb-3 p-2.5 rounded-lg bg-gradient-to-r from-slate-700/50 to-slate-700/30">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                <IconUser className="h-4 w-4 text-cyan-400" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-white truncate leading-tight">
+                  {user.email?.split("@")[0]}
+                </p>
+                <p className="text-[11px] text-slate-400 leading-tight">Administrador</p>
+              </div>
             </div>
           </div>
         )}
 
-        {/* Sign out */}
-        <Button
-          variant="ghost"
-          onClick={handleSignOut}
-          className="w-full justify-start text-slate-400 hover:text-white hover:bg-slate-700"
-        >
-          <IconLogout className="h-5 w-5 mr-3" />
-          Cerrar sesión
-        </Button>
+        {/* Actions */}
+        <div className="space-y-1">
+          <Link
+            href="/"
+            className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-slate-400 hover:text-white rounded transition-colors"
+          >
+            <IconHome className="h-4 w-4" />
+            <span>Ver sitio</span>
+          </Link>
+
+          <button
+            onClick={handleSignOut}
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 text-xs text-red-400 hover:text-red-200 hover:bg-red-500/10 rounded transition-colors cursor-pointer"
+          >
+            <IconLogout className="h-4 w-4" />
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
       </div>
-    </>
+    </div>
   );
 
   return (
@@ -162,8 +166,8 @@ export function AdminSidebar() {
       )}
 
       {/* Desktop sidebar */}
-      <div className="hidden lg:fixed lg:inset-y-0 lg:z-40 lg:flex lg:w-64 lg:flex-col">
-        <div className="flex flex-col flex-grow bg-slate-800">
+      <div className="hidden lg:fixed lg:inset-y-0 lg:z-40 lg:flex lg:w-44 lg:flex-col">
+        <div className="flex flex-col h-full bg-slate-800 border-r border-slate-700/50">
           <SidebarContent />
         </div>
       </div>

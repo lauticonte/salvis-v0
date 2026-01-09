@@ -21,6 +21,15 @@ import {
   IconClock,
   IconX,
   IconRefresh,
+  IconBrandWhatsapp,
+  IconCar,
+  IconHome,
+  IconHeart,
+  IconFileText,
+  IconBuildingStore,
+  IconPlane,
+  IconStethoscope,
+  IconPackage,
 } from "@tabler/icons-react";
 import type { Quote } from "@/lib/supabase/types";
 
@@ -32,34 +41,35 @@ interface QuotesTableProps {
 const statusConfig = {
   pending: {
     label: "Pendiente",
-    color: "bg-orange-100 text-orange-800 border-orange-200",
-    icon: IconClock,
+    bg: "bg-amber-500",
+    text: "text-white",
   },
   contacted: {
     label: "Contactada",
-    color: "bg-cyan-100 text-cyan-800 border-cyan-200",
-    icon: IconCheck,
+    bg: "bg-sky-500",
+    text: "text-white",
   },
   completed: {
     label: "Completada",
-    color: "bg-green-100 text-green-800 border-green-200",
-    icon: IconCheck,
+    bg: "bg-emerald-500",
+    text: "text-white",
   },
   cancelled: {
     label: "Cancelada",
-    color: "bg-red-100 text-red-800 border-red-200",
-    icon: IconX,
+    bg: "bg-gray-400",
+    text: "text-white",
   },
 };
 
-const insuranceTypeLabels: Record<string, string> = {
-  auto: "Automotores",
-  hogar: "Hogar",
-  vida: "Vida",
-  cauciones: "Cauciones",
-  comercio: "Comercio / PYME",
-  viajero: "Viajero",
-  otros: "Otros",
+const insuranceTypeConfig: Record<string, { label: string; icon: typeof IconCar; gradient: string }> = {
+  auto: { label: "Auto", icon: IconCar, gradient: "from-blue-500 to-blue-600" },
+  hogar: { label: "Hogar", icon: IconHome, gradient: "from-amber-500 to-orange-500" },
+  vida: { label: "Vida", icon: IconHeart, gradient: "from-rose-500 to-pink-500" },
+  cauciones: { label: "Cauciones", icon: IconFileText, gradient: "from-slate-500 to-slate-600" },
+  comercio: { label: "Comercio", icon: IconBuildingStore, gradient: "from-violet-500 to-purple-500" },
+  viajero: { label: "Viajero", icon: IconPlane, gradient: "from-cyan-500 to-teal-500" },
+  salud: { label: "Salud", icon: IconStethoscope, gradient: "from-emerald-500 to-green-500" },
+  otros: { label: "Otros", icon: IconPackage, gradient: "from-gray-500 to-gray-600" },
 };
 
 export function QuotesTable({
@@ -73,11 +83,11 @@ export function QuotesTable({
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState(initialStatusFilter);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [expandedMessage, setExpandedMessage] = useState<string | null>(null);
 
   const refreshQuotes = async () => {
     setIsRefreshing(true);
     
-    // Construir query basado en filtro actual
     let query = supabase.from("quotes").select("*");
     if (statusFilter !== "all") {
       query = query.eq("status", statusFilter);
@@ -89,9 +99,7 @@ export function QuotesTable({
       setQuotes(data);
     }
     
-    // También refrescar los datos del servidor (para las estadísticas)
     router.refresh();
-    
     setIsRefreshing(false);
   };
 
@@ -104,29 +112,22 @@ export function QuotesTable({
     try {
       const response = await fetch(`/api/quotes/${id}`, {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: newStatus }),
       });
 
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || "Error al actualizar el estado");
-      }
-
-      const result = await response.json();
-      
-      if (result.success && result.data) {
-        setQuotes(
-          quotes.map((q) =>
-            q.id === id ? { ...q, status: newStatus as Quote["status"] } : q
-          )
-        );
+      if (response.ok) {
+        const result = await response.json();
+        if (result.success && result.data) {
+          setQuotes(
+            quotes.map((q) =>
+              q.id === id ? { ...q, status: newStatus as Quote["status"] } : q
+            )
+          );
+        }
       }
     } catch (error) {
-      // Error silencioso - el usuario puede intentar nuevamente
-      // En producción, considerar integrar un sistema de logging del lado del cliente
+      // Silent error
     } finally {
       setLoadingId(null);
     }
@@ -149,278 +150,246 @@ export function QuotesTable({
     const yesterday = new Date(today);
     yesterday.setDate(yesterday.getDate() - 1);
 
-    const isToday =
-      date.toDateString() === today.toDateString();
-    const isYesterday =
-      date.toDateString() === yesterday.toDateString();
+    const timeStr = date.toLocaleTimeString("es-AR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
 
-    if (isToday) {
-      return `Hoy, ${date.toLocaleTimeString("es-AR", {
-        hour: "2-digit",
-        minute: "2-digit",
-      })}`;
-    }
-
-    if (isYesterday) {
-      return `Ayer, ${date.toLocaleTimeString("es-AR", {
-        hour: "2-digit",
-        minute: "2-digit",
-      })}`;
-    }
+    if (date.toDateString() === today.toDateString()) return `Hoy ${timeStr}`;
+    if (date.toDateString() === yesterday.toDateString()) return `Ayer ${timeStr}`;
 
     return new Intl.DateTimeFormat("es-AR", {
       day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(date);
+      month: "short",
+    }).format(date) + ` ${timeStr}`;
   };
 
   if (quotes.length === 0) {
     return (
-      <div className="p-16 text-center bg-white rounded-lg border border-gray-200">
-        <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-          <IconShield className="h-10 w-10 text-gray-400" />
+      <div className="p-12 text-center bg-white rounded-xl border border-gray-200">
+        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <IconShield className="h-8 w-8 text-gray-400" />
         </div>
-        <h3 className="text-xl font-bold text-gray-900 mb-2">
+        <h3 className="text-lg font-semibold text-gray-900 mb-1">
           No hay cotizaciones
         </h3>
-        <p className="text-gray-500 text-base max-w-md mx-auto">
+        <p className="text-gray-500 text-sm">
           {statusFilter !== "all"
-            ? "No hay cotizaciones con este estado. Intentá cambiar el filtro."
-            : "Aún no se han recibido solicitudes de cotización."}
+            ? "No hay cotizaciones con este estado."
+            : "Aún no se han recibido solicitudes."}
         </p>
       </div>
     );
   }
 
   return (
-    <div className="p-6">
-      {/* Filters */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-        <div className="flex items-center gap-4">
-          <Select value={statusFilter} onValueChange={handleStatusFilterChange}>
-            <SelectTrigger className="w-[200px] h-10 border-gray-300">
-              <SelectValue placeholder="Filtrar por estado" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Todos los estados</SelectItem>
-              <SelectItem value="pending">Pendientes</SelectItem>
-              <SelectItem value="contacted">Contactadas</SelectItem>
-              <SelectItem value="completed">Completadas</SelectItem>
-              <SelectItem value="cancelled">Canceladas</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="text-sm font-medium text-gray-700">
-            {quotes.length} {quotes.length === 1 ? "cotización" : "cotizaciones"}
+    <div className="space-y-4">
+      {/* Header con filtros */}
+      <div className="flex items-center justify-between gap-3">
+        <Select value={statusFilter} onValueChange={handleStatusFilterChange}>
+          <SelectTrigger className="w-[170px] h-9 text-sm border-gray-200 bg-white">
+            <SelectValue placeholder="Filtrar" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Todos los estados</SelectItem>
+            <SelectItem value="pending">Pendientes</SelectItem>
+            <SelectItem value="contacted">Contactadas</SelectItem>
+            <SelectItem value="completed">Completadas</SelectItem>
+            <SelectItem value="cancelled">Canceladas</SelectItem>
+          </SelectContent>
+        </Select>
+        
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-gray-500">
+            {quotes.length} cotizaciones
           </span>
           <Button
             variant="outline"
             size="sm"
             onClick={refreshQuotes}
             disabled={isRefreshing}
-            className="h-9 px-3 border-gray-300 bg-white hover:bg-gray-50 hover:border-gray-400 text-gray-700 hover:text-gray-900 cursor-pointer transition-all"
+            className="h-9 px-3 border-gray-200 bg-white hover:bg-gray-50 text-gray-600 cursor-pointer"
           >
-            <IconRefresh className={`h-4 w-4 mr-2 ${isRefreshing ? "animate-spin" : ""}`} />
-            {isRefreshing ? "Actualizando..." : "Actualizar"}
+            <IconRefresh className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
           </Button>
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto overflow-y-visible rounded-lg border border-gray-200 bg-white">
-        <table className="w-full">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="text-left py-4 px-6 text-xs font-bold text-gray-700 uppercase tracking-wider">
-                Cliente
-              </th>
-              <th className="text-left py-4 px-6 text-xs font-bold text-gray-700 uppercase tracking-wider">
-                Tipo de Seguro
-              </th>
-              <th className="text-left py-4 px-6 text-xs font-bold text-gray-700 uppercase tracking-wider">
-                Contacto
-              </th>
-              <th className="text-left py-4 px-6 text-xs font-bold text-gray-700 uppercase tracking-wider">
-                Fecha
-              </th>
-              <th className="text-left py-4 px-6 text-xs font-bold text-gray-700 uppercase tracking-wider">
-                Estado
-              </th>
-              <th className="text-right py-4 px-6 text-xs font-bold text-gray-700 uppercase tracking-wider">
-                Acciones
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
-            {quotes.map((quote) => {
-              const status = statusConfig[quote.status];
-              const StatusIcon = status.icon;
-              const isLoading = loadingId === quote.id;
+      {/* Grid de Cards */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
+        {quotes.map((quote) => {
+          const status = statusConfig[quote.status];
+          const insurance = insuranceTypeConfig[quote.insurance_type] || {
+            label: quote.insurance_type,
+            icon: IconPackage,
+            gradient: "from-gray-500 to-gray-600",
+          };
+          const InsuranceIcon = insurance.icon;
+          const isLoading = loadingId === quote.id;
+          const showMessage = expandedMessage === quote.id;
 
-              return (
-                <tr
-                  key={quote.id}
-                  className="hover:bg-gray-50/50 transition-colors"
-                >
-                  <td className="py-5 px-6">
-                    <div className="font-semibold text-gray-900 text-base">
+          return (
+            <div
+              key={quote.id}
+              className="group bg-white rounded-xl border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-200 overflow-hidden"
+            >
+              {/* Top color bar based on insurance type */}
+              <div className={`h-1 bg-gradient-to-r ${insurance.gradient}`} />
+              
+              <div className="p-4">
+                {/* Header row */}
+                <div className="flex items-start gap-3 mb-3">
+                  {/* Insurance icon */}
+                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${insurance.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                    <InsuranceIcon className="h-5 w-5 text-white" />
+                  </div>
+                  
+                  {/* Name & type */}
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-semibold text-gray-900 leading-tight truncate">
                       {quote.name}
+                    </h3>
+                    <div className="flex items-center gap-1.5 mt-0.5 text-sm text-gray-500">
+                      <span className="font-medium text-gray-600">{insurance.label}</span>
+                      {quote.location && (
+                        <>
+                          <span className="text-gray-300">•</span>
+                          <IconMapPin className="h-3 w-3" />
+                          <span className="truncate">{quote.location}</span>
+                        </>
+                      )}
                     </div>
-                    {quote.location && (
-                      <div className="text-sm text-gray-500 flex items-center gap-1.5 mt-1.5">
-                        <IconMapPin className="h-3.5 w-3.5" />
-                        {quote.location}
-                      </div>
-                    )}
-                  </td>
-                  <td className="py-5 px-6">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                        <IconShield className="h-4 w-4 text-blue-600" />
-                      </div>
-                      <span className="text-sm font-medium text-gray-800">
-                        {insuranceTypeLabels[quote.insurance_type] ||
-                          quote.insurance_type}
-                      </span>
-                    </div>
-                  </td>
-                  <td className="py-5 px-6">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm">
-                        <IconMail className="h-4 w-4 text-gray-400 flex-shrink-0" />
-                        <a
-                          href={`mailto:${quote.email}`}
-                          className="text-gray-700 hover:text-blue-600 hover:underline font-medium truncate max-w-[200px]"
-                        >
-                          {quote.email}
-                        </a>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <IconPhone className="h-4 w-4 text-gray-400 flex-shrink-0" />
-                        <a
-                          href={`https://wa.me/${quote.phone.replace(/\D/g, "")}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-gray-700 hover:text-green-600 hover:underline font-medium"
-                        >
-                          {quote.phone}
-                        </a>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="py-5 px-6">
-                    <div className="text-sm text-gray-600 font-medium">
-                      {formatDate(quote.created_at)}
-                    </div>
-                  </td>
-                  <td className="py-5 px-6">
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border-2 ${status.color}`}
-                    >
-                      <StatusIcon className="h-3.5 w-3.5" />
-                      {status.label}
-                    </span>
-                  </td>
-                  <td className="py-5 px-6">
-                    <div className="flex items-center justify-end gap-3">
-                      {/* Select para cambiar estado */}
-                      <Select
-                        value={quote.status}
-                        onValueChange={(value) =>
-                          updateStatus(
-                            quote.id,
-                            value as "pending" | "contacted" | "completed" | "cancelled"
-                          )
-                        }
-                        disabled={isLoading}
-                      >
-                        <SelectTrigger className="w-[140px] h-9 text-xs font-medium border-gray-300">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="pending">
-                            <div className="flex items-center gap-2">
-                              <div className="w-2 h-2 rounded-full bg-orange-500" />
-                              Pendiente
-                            </div>
-                          </SelectItem>
-                          <SelectItem value="contacted">
-                            <div className="flex items-center gap-2">
-                              <div className="w-2 h-2 rounded-full bg-cyan-500" />
-                              Contactada
-                            </div>
-                          </SelectItem>
-                          <SelectItem value="completed">
-                            <div className="flex items-center gap-2">
-                              <div className="w-2 h-2 rounded-full bg-green-500" />
-                              Completada
-                            </div>
-                          </SelectItem>
-                          <SelectItem value="cancelled">
-                            <div className="flex items-center gap-2">
-                              <div className="w-2 h-2 rounded-full bg-red-500" />
-                              Cancelada
-                            </div>
-                          </SelectItem>
-                        </SelectContent>
-                      </Select>
+                  </div>
 
-                      {/* Botones de acción rápida */}
-                      <div className="flex items-center gap-1">
-                        <a
-                          href={`https://wa.me/${quote.phone.replace(/\D/g, "")}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-green-500 hover:bg-green-600 text-white transition-colors"
-                          title="Contactar por WhatsApp"
-                        >
-                          <IconPhone className="h-4 w-4" />
-                        </a>
-                        <a
-                          href={`mailto:${quote.email}`}
-                          className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-500 hover:bg-blue-600 text-white transition-colors"
-                          title="Enviar email"
-                        >
-                          <IconMail className="h-4 w-4" />
-                        </a>
-                        <div className="relative group">
-                          <button
-                            className={`inline-flex items-center justify-center w-9 h-9 rounded-lg transition-colors ${
-                              quote.message
-                                ? "bg-indigo-500 hover:bg-indigo-600 text-white cursor-pointer"
-                                : "bg-gray-100 text-gray-300 cursor-not-allowed"
-                            }`}
-                            title={quote.message ? "" : "Sin mensaje"}
-                            disabled={!quote.message}
-                          >
-                            <IconMessage className="h-4 w-4" />
-                          </button>
-                          {/* Tooltip con el mensaje - posicionado a la izquierda para no cortarse */}
-                          {quote.message && (
-                            <div className="absolute top-1/2 right-full -translate-y-1/2 mr-3 hidden group-hover:block z-[100]">
-                              <div className="bg-gray-900 text-white text-sm rounded-lg py-3 px-4 w-64 shadow-xl">
-                                <p className="font-semibold text-xs text-gray-400 uppercase tracking-wide mb-2">Mensaje</p>
-                                <p className="whitespace-pre-wrap break-words leading-relaxed">{quote.message}</p>
-                              </div>
-                              {/* Flecha apuntando a la derecha */}
-                              <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2 rotate-45 w-3 h-3 bg-gray-900" />
-                            </div>
-                          )}
+                  {/* Status badge */}
+                  <span className={`${status.bg} ${status.text} text-xs font-semibold px-2.5 py-1 rounded-full flex-shrink-0`}>
+                    {status.label}
+                  </span>
+                </div>
+
+                {/* Contact info */}
+                <div className="flex items-center gap-4 text-sm mb-3">
+                  <a
+                    href={`mailto:${quote.email}`}
+                    className="flex items-center gap-1.5 text-gray-600 hover:text-blue-600 transition-colors min-w-0"
+                  >
+                    <IconMail className="h-4 w-4 flex-shrink-0 text-gray-400" />
+                    <span className="truncate">{quote.email}</span>
+                  </a>
+                  <a
+                    href={`tel:${quote.phone}`}
+                    className="flex items-center gap-1.5 text-gray-600 hover:text-gray-900 transition-colors flex-shrink-0"
+                  >
+                    <IconPhone className="h-4 w-4 text-gray-400" />
+                    <span>{quote.phone}</span>
+                  </a>
+                </div>
+
+                {/* Message area - always visible for consistent height */}
+                <div className="mb-3">
+                  {quote.message ? (
+                    <button
+                      onClick={() => setExpandedMessage(showMessage ? null : quote.id)}
+                      className="w-full text-left cursor-pointer"
+                    >
+                      <div className={`bg-gray-50 rounded-lg px-3 py-2 border border-gray-100 ${showMessage ? "" : "hover:bg-gray-100"} transition-colors`}>
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500 mb-1">
+                          <IconMessage className="h-3.5 w-3.5" />
+                          Mensaje
                         </div>
+                        <p className={`text-sm text-gray-700 ${showMessage ? "whitespace-pre-wrap" : "line-clamp-2"}`}>
+                          {quote.message}
+                        </p>
                       </div>
+                    </button>
+                  ) : (
+                    <div className="bg-gray-50/50 rounded-lg px-3 py-2 border border-dashed border-gray-200">
+                      <div className="flex items-center gap-1.5 text-xs font-medium text-gray-400">
+                        <IconMessage className="h-3.5 w-3.5" />
+                        Sin mensaje
+                      </div>
+                      <p className="text-sm text-gray-400 italic mt-1">
+                        El cliente no dejó comentarios
+                      </p>
                     </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                  )}
+                </div>
+
+                {/* Footer: date + actions */}
+                <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+                  <span className="text-xs text-gray-400 font-medium">
+                    {formatDate(quote.created_at)}
+                  </span>
+                  
+                  <div className="flex items-center gap-2">
+                    {/* Status selector */}
+                    <Select
+                      value={quote.status}
+                      onValueChange={(value) =>
+                        updateStatus(
+                          quote.id,
+                          value as "pending" | "contacted" | "completed" | "cancelled"
+                        )
+                      }
+                      disabled={isLoading}
+                    >
+                      <SelectTrigger className="w-[140px] h-8 text-xs border-gray-200 bg-gray-50 hover:bg-gray-100">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="pending">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-amber-500" />
+                            Pendiente
+                          </div>
+                        </SelectItem>
+                        <SelectItem value="contacted">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-sky-500" />
+                            Contactada
+                          </div>
+                        </SelectItem>
+                        <SelectItem value="completed">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                            Completada
+                          </div>
+                        </SelectItem>
+                        <SelectItem value="cancelled">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-gray-400" />
+                            Cancelada
+                          </div>
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+
+                    {/* Quick actions */}
+                    <div className="flex items-center gap-1">
+                      <a
+                        href={`https://wa.me/${quote.phone.replace(/\D/g, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white transition-colors shadow-sm"
+                        title="WhatsApp"
+                      >
+                        <IconBrandWhatsapp className="h-4 w-4" />
+                      </a>
+                      <a
+                        href={`mailto:${quote.email}`}
+                        className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-500 hover:bg-blue-600 text-white transition-colors shadow-sm"
+                        title="Email"
+                      >
+                        <IconMail className="h-4 w-4" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 }
-

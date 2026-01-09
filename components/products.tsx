@@ -1,7 +1,7 @@
 "use client"
 
 import { Card, CardContent } from "@/components/ui/card"
-import { IconCar, IconHome, IconFileCheck, IconBuilding, IconHeart, IconShield } from "@tabler/icons-react"
+import { IconCar, IconHome, IconFileCheck, IconBuilding, IconHeart, IconShield, IconStethoscope } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import {
   Carousel,
@@ -57,6 +57,14 @@ export function Products() {
       features: ["Vida individual", "Vida colectivo", "Retiro", "Ahorro"],
       color: "from-rose-500 to-rose-600",
       iconBg: "bg-rose-500",
+    },
+    {
+      icon: IconStethoscope,
+      title: "Salud",
+      description: "Cuidá tu salud y la de tu familia. Obras sociales, prepagas y planes de salud a medida.",
+      features: ["Obras sociales", "Prepagas", "Planes familiares", "Cobertura nacional"],
+      color: "from-teal-500 to-teal-600",
+      iconBg: "bg-teal-500",
     },
   ]
 

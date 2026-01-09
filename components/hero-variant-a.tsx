@@ -14,6 +14,7 @@ import {
   IconContract,
   IconLoader2,
   IconArrowRight,
+  IconExternalLink,
 } from "@tabler/icons-react";
 
 export function HeroVariantA() {
@@ -262,7 +263,7 @@ export function HeroVariantA() {
 
                 {/* Cotizador San Cristóbal embebido */}
                 <div 
-                  className="w-full rounded-lg overflow-hidden relative bg-gray-50"
+                  className="w-full rounded-lg overflow-hidden relative bg-white"
                   style={{ height: "500px" }}
                 >
                   {/* Loading Skeleton */}
@@ -280,7 +281,7 @@ export function HeroVariantA() {
                     </div>
                   </div>
                   
-                  {/* Iframe */}
+                  {/* Iframe - con margin negativo para cortar el H1 promocional de arriba */}
                   <iframe
                     ref={iframeRef}
                     src="https://www.sancristobal.com.ar/pas/grupo-salvis-conte-julian-tobias/cotizar"
@@ -288,8 +289,9 @@ export function HeroVariantA() {
                       showIframe ? "opacity-100" : "opacity-0"
                     }`}
                     style={{ 
-                      height: "100%",
+                      height: "calc(100% + 100px)", // Compensar el recorte
                       width: "100%",
+                      marginTop: "-140px", // Cortar los primeros 100px (donde está el H1)
                     }}
                     title="Cotizador San Cristóbal"
                     allow="clipboard-read; clipboard-write"
@@ -300,24 +302,15 @@ export function HeroVariantA() {
                 </div>
 
                 {/* Footer del card */}
-                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-end text-xs text-gray-400">
                   <a
                     href="https://www.sancristobal.com.ar/pas/grupo-salvis-conte-julian-tobias/cotizar"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-gray-600 transition-colors"
+                    className="inline-flex items-center gap-1 hover:text-gray-600 transition-colors"
                   >
                     Abrir en nueva ventana
-                  </a>
-                  <a
-                    href="https://wa.me/5491122464001?text=Hola,%20quiero%20cotizar%20mi%20seguro"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={handleWhatsAppClick}
-                    className="inline-flex items-center gap-1.5 text-[#25D366] hover:underline"
-                  >
-                    <IconBrandWhatsapp className="w-3.5 h-3.5" />
-                    WhatsApp
+                    <IconExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>

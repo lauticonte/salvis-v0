@@ -169,7 +169,7 @@ export function QuoteForm() {
           </div>
 
           {/* Form Card */}
-          <Card className="border-2 border-gray-200 shadow-2xl overflow-hidden bg-white">
+          <Card className="border-2 border-gray-200 shadow-lg overflow-hidden bg-white">
             <CardContent className="p-6 md:p-10">
               {/* Error Summary */}
               {Object.keys(errors).length > 0 && submitStatus !== "success" && (
@@ -228,7 +228,7 @@ export function QuoteForm() {
                           value={formData.name}
                           onChange={(e) => handleInputChange("name", e.target.value)}
                           className={`pl-10 h-12 ${errors.name ? "border-[var(--danger)] focus-visible:ring-[var(--danger)]" : "border-gray-300 focus-visible:border-[var(--brand-900)] focus-visible:ring-[var(--brand-900)]/20"}`}
-                          placeholder="Juan Pérez"
+                          placeholder="Ingresá tu nombre completo..."
                           autoComplete="name"
                           aria-invalid={!!errors.name}
                           aria-describedby={errors.name ? "name-error" : undefined}
@@ -257,7 +257,7 @@ export function QuoteForm() {
                           value={formData.email}
                           onChange={(e) => handleInputChange("email", e.target.value)}
                           className={`pl-10 h-12 ${errors.email ? "border-[var(--danger)] focus-visible:ring-[var(--danger)]" : "border-gray-300 focus-visible:border-[var(--brand-900)] focus-visible:ring-[var(--brand-900)]/20"}`}
-                          placeholder="juan@ejemplo.com"
+                          placeholder="tumail@ejemplo.com"
                           autoComplete="email"
                           aria-invalid={!!errors.email}
                           aria-describedby={errors.email ? "email-error" : undefined}
@@ -340,6 +340,7 @@ export function QuoteForm() {
                             <SelectItem value="cauciones">Cauciones</SelectItem>
                             <SelectItem value="comercio">Comercio / PYME</SelectItem>
                             <SelectItem value="viajero">Viajero</SelectItem>
+                            <SelectItem value="salud">Salud</SelectItem>
                             <SelectItem value="otros">Otros</SelectItem>
                           </SelectContent>
                         </Select>

@@ -12,20 +12,20 @@ export const siteConfig = {
   // Datos legales/societarios (COMPLETAR)
   legal: {
     razonSocial: "[RAZÓN SOCIAL - COMPLETAR]",
-    cuit: "[XX-XXXXXXXX-X]",
-    domicilioLegal: "[DOMICILIO LEGAL - COMPLETAR]",
-    matriculaSSN: "[MATRÍCULA SSN - COMPLETAR]",
+    cuit: "20-34956890-0",
+    domicilioLegal: "Av. San Martín 2935, CP 1888",
+    matriculaSSN: "89.427, 76.771",
     tipoEntidad: "Productores Asesores\n de Seguros",
   },
 
   // Servicio de Atención al Asegurado (SAA) - (COMPLETAR)
   saa: {
     responsable: {
-      nombre: "[NOMBRE RESPONSABLE - COMPLETAR]",
+      nombre: "Guillermo Castro",
       cargo: "Responsable SAA",
     },
     suplente: {
-      nombre: "[NOMBRE SUPLENTE - COMPLETAR]",
+      nombre: "Julián T. Conte",
       cargo: "Suplente SAA",
     },
     contacto: {
@@ -48,7 +48,6 @@ export const siteConfig = {
       defaultMessage: "Hola, quiero cotizar mi seguro desde la web.",
     },
     telefono: "+54 9 11 2246-4001",
-    direccion: "Argentina",
     horario: "Lun a Vie · 9:00 - 18:00",
   },
 

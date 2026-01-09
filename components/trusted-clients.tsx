@@ -5,6 +5,8 @@ import Image from "next/image"
 
 const clients = [
   { name: "Boca Juniors", logo: "/logos/clientes/boca-juniors.png" },
+  { name: "Defensa y Justicia", logo: "/logos/clientes/defensa.png" },
+  { name: "Dental Total", logo: "/logos/clientes/dentaltotal.png" },
   { name: "AMUTMIN", logo: "/logos/clientes/amutmin.png" },
   { name: "Cliente 2", logo: "/logos/clientes/cliente-2.png" },
   { name: "Varela Junior", logo: "/logos/clientes/varela-junior.png" },

@@ -35,10 +35,10 @@ export default async function AdminDashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-gray-50">
       <AdminSidebar />
-      <div className="lg:pl-64">
-        <main className="py-6 px-4 sm:px-6 lg:px-8">{children}</main>
+      <div className="lg:pl-44">
+        <main className="py-4 px-4 lg:py-5 lg:px-6">{children}</main>
       </div>
     </div>
   );

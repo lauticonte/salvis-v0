@@ -1,28 +1,22 @@
 "use client"
 
-import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { IconArrowRight, IconBrandInstagram, IconCheck, IconGift } from "@tabler/icons-react"
+import { 
+  IconArrowRight, 
+  IconBrandInstagram, 
+  IconCheck, 
+  IconGift
+} from "@tabler/icons-react"
 import Link from "next/link"
 
-const categories = [
-  { id: "all", label: "Todos" },
-  { id: "gastro", label: "Gastronomía" },
-  { id: "salud", label: "Salud" },
-  { id: "belleza", label: "Belleza" },
-  { id: "entretenimiento", label: "Entretenimiento" },
-]
-
 const features = [
-  "Descuentos en gastronomía, salud, belleza y entretenimiento",
+  "Descuentos en gastronomía, moda, belleza y entretenimiento",
   "Activá beneficios desde la web o WhatsApp",
   "Catálogo actualizado con nuevos comercios cada mes",
 ]
 
 export function FinalCTA() {
-  const [activeCategory, setActiveCategory] = useState("all")
-
   return (
     <section className="py-16 md:py-28 bg-gray-50">
       <div className="container mx-auto px-4">
@@ -41,23 +35,6 @@ export function FinalCTA() {
             <p className="text-lg md:text-xl text-[var(--text-600)] max-w-2xl mx-auto text-pretty leading-relaxed">
               Accedé a descuentos en comercios adheridos. Sin trámites, sin costos extra. Activación inmediata.
             </p>
-          </div>
-
-          {/* Category Filters */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2 text-sm font-semibold rounded-full transition-all ${
-                  activeCategory === cat.id
-                    ? "bg-[var(--brand-600)] text-white shadow-lg"
-                    : "bg-white text-[var(--text-600)] border-2 border-gray-200 hover:border-[var(--brand-900)] hover:text-[var(--brand-900)]"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
           </div>
 
           {/* Main Card with Stats + Features */}

@@ -11,7 +11,6 @@ const companies = [
   { name: "Experta", logo: "/logos/experta.svg" },
   { name: "Experta ART", logo: "/logos/experta-art.svg" },
   { name: "Holando Seguros", logo: "/logos/holando.png" },
-  { name: "Federación Patronal", logo: "/logos/fedpat.png" },
   { name: "Premiar Seguros", logo: "/logos/premiar.png" },
 ]
 

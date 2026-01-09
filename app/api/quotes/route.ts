@@ -9,6 +9,7 @@ const VALID_INSURANCE_TYPES = [
   "cauciones",
   "comercio",
   "viajero",
+  "salud",
   "otros",
 ]
 
